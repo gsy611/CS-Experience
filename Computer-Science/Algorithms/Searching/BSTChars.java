@@ -7,6 +7,7 @@ public class BSTChars{
             key =k;left=right=null;
         }
     }
+//insert() 主要负责插入节点，而 put() 主要负责插入或更新键值对（Key-Value Pair）。
     public static Node insert(Node root,char k){//把键k插入以 root 为根的BST，返回（可能更新后的）根节点。
         if(root==null)return new Node(k);
         if(k==root.key){
