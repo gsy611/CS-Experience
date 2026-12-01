@@ -154,7 +154,7 @@ st.put("apple",2);// 更新
 
 <br>
 
-- API:
+- API:<br>
 1.符号表（ST）的基本API<br>
 符号表是一种键值对存储结构，可以存储key→value：<br>
     • put(Key key,Value val)：将键key与值val关联起来。如果键已经存在，会覆盖原来的值。<br>
