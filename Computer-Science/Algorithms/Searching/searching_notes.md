@@ -29,13 +29,13 @@ System.out.println(a.equals(b));//true，equals比较内容
 &emsp;&emsp;• rank(key)：小于key的键的数量。<br>
 &emsp;&emsp;• select(k)：排名为k的键。<br>
 (4)范围查找（Range Search）<br>
-查询两个键之间的所有键或数量。<br>
-方法：<br>
-size(lo, hi)：范围内键的数量<br>
-keys(lo, hi)：范围内的所有键<br>
-在数据库或大型数据应用中非常实用<br>
-rank(key) :返回小于 key 的键的数量,用来判断 key 在有序符号表中的“位置”或排名。例如如果有序表 [A,B,C,D]，rank(C)=2，因为有两个键<C（A、B）<br>
-select(k) :返回排名为 k 的键,根据“排名”找键。例如select(2)=C（假设从0开始计数）。<br>
+&emsp;&emsp;查询两个键之间的所有键或数量。<br>
+&emsp;&emsp;方法：<br>
+&emsp;&emsp;&emsp;&emsp;size(lo, hi)：范围内键的数量<br>
+&emsp;&emsp;&emsp;&emsp;keys(lo, hi)：范围内的所有键<br>
+&emsp;&emsp;在数据库或大型数据应用中非常实用<br>
+&emsp;&emsp;rank(key) :返回小于 key 的键的数量,用来判断 key 在有序符号表中的“位置”或排名。例如如果有序表 [A,B,C,D]，rank(C)=2，因为有两个键<C（A、B）<br>
+&emsp;&emsp;select(k) :返回排名为 k 的键,根据“排名”找键。例如select(2)=C（假设从0开始计数）。<br>
 - 符号表在处理大型文本（如单词频率统计）时的性能问题:<br>
 两个关键因素影响性能<br>
 &emsp;&emsp;1. 总单词数（N）<br>
@@ -92,35 +92,35 @@ first = new Node(key, val, first);
 &emsp;&emsp;• 顺序查找（Sequential Search）：<br>
 &emsp;&emsp;&emsp;&emsp;◦ 从头到尾遍历链表，依次比较每个节点的键。<br>
 &emsp;&emsp;&emsp;&emsp;◦ 适合小规模符号表，代码实现简单。<br>
-2.性能分析<br>
-&emsp;&emsp;1. 未命中查找 / 插入：<br>
-&emsp;&emsp;&emsp;&emsp;◦ 查找一个不存在的键，需要访问链表中 N 个节点。<br>
-&emsp;&emsp;&emsp;&emsp;◦ 插入新键前，需要检查是否已存在 → 也需 N 次比较。<br>
-&emsp;&emsp;&emsp;&emsp;◦ 插入 N 个不同键 → 总比较次数约为 N²/2。<br>
-&emsp;&emsp;2. 命中查找：<br>
-&emsp;&emsp;&emsp;&emsp;◦ 查找已经存在的键：<br>
-&emsp;&emsp;&emsp;&emsp;▪ 最坏情况需要 N 次比较。<br>
-&emsp;&emsp;&emsp;&emsp;◦ 平均情况（随机命中）：<br>
-&emsp;&emsp;&emsp;&emsp;▪ 平均比较次数 ≈ N/2。<br>
+&emsp;&emsp;2.性能分析<br>
+&emsp;&emsp;&emsp;&emsp;1. 未命中查找 / 插入：<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;◦ 查找一个不存在的键，需要访问链表中 N 个节点。<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;◦ 插入新键前，需要检查是否已存在 → 也需 N 次比较。<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;◦ 插入 N 个不同键 → 总比较次数约为 N²/2。<br>
+&emsp;&emsp;&emsp;&emsp;2. 命中查找：<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;◦ 查找已经存在的键：<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;▪ 最坏情况需要 N 次比较。<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;◦ 平均情况（随机命中）：<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;▪ 平均比较次数 ≈ N/2。<br>
 
 - get and put:<br>
 &emsp;&emsp;1.get(key)——查找操作<br>
-&emsp;&emsp;作用：根据给定的键key查询符号表中对应的值value。<br>
-&emsp;&emsp;输入：一个键 key<br>
-&emsp;&emsp;输出：对应的值value（如果存在）或者null（如果键不存在）<br>
-&emsp;&emsp;过程：<br>
-&emsp;&emsp;&emsp;&emsp;1.遍历符号表中的键（顺序查找或其他结构）<br>
-&emsp;&emsp;&emsp;&emsp;2. 对比每个键是否等于key（使用equals()或compareTo()）<br>
-&emsp;&emsp;&emsp;&emsp;意思是：遍历符号表中所有“键”（entries的key部分），看它是不是等于调用get(key)或put(key,value)时传入的那个key<br>
-&emsp;&emsp;&emsp;&emsp;3. 找到→返回对应值<br>
-&emsp;&emsp;&emsp;&emsp;4. 找不到→返回null<br>
-&emsp;&emsp;特点：<br>
-&emsp;&emsp;&emsp;&emsp;◦ 不会修改符号表<br>
-&emsp;&emsp;&emsp;&emsp;◦ 是只读操作<br>
-&emsp;&emsp;&emsp;&emsp;◦ 复杂度取决于符号表实现：<br>
-&emsp;&emsp;&emsp;&emsp;▪ 链表：O(N)<br>
-&emsp;&emsp;&emsp;&emsp;▪ 有序数组（二分查找）：O(log N)<br>
-&emsp;&emsp;&emsp;&emsp;▪ 哈希表：平均 O(1)<br>
+&emsp;&emsp;&emsp;&emsp;作用：根据给定的键key查询符号表中对应的值value。<br>
+&emsp;&emsp;&emsp;&emsp;输入：一个键 key<br>
+&emsp;&emsp;&emsp;&emsp;输出：对应的值value（如果存在）或者null（如果键不存在）<br>
+&emsp;&emsp;&emsp;&emsp;过程：<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;1.遍历符号表中的键（顺序查找或其他结构）<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;2. 对比每个键是否等于key（使用equals()或compareTo()）<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;意思是：遍历符号表中所有“键”（entries的key部分），看它是不是等于调用get(key)或put(key,value)时传入的那个key<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;3. 找到→返回对应值<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;4. 找不到→返回null<br>
+&emsp;&emsp;&emsp;&emsp;特点：<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;◦ 不会修改符号表<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;◦ 是只读操作<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;◦ 复杂度取决于符号表实现：<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;▪ 链表：O(N)<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;▪ 有序数组（二分查找）：O(log N)<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;▪ 哈希表：平均 O(1)<br>
 示意：<br>
 
 ```text
@@ -131,20 +131,20 @@ System.out.println("apple出现次数："+val);
 
 <br>
 &emsp;&emsp;2.put(key,value)——插入/更新操作<br>
-&emsp;&emsp;作用：在符号表中插入一个新的键值对(key,value)，或者更新已存在键对应的值。<br>
-&emsp;&emsp;输入：一个键key和对应值 value<br>
-&emsp;&emsp;输出：通常无返回值（更新符号表）<br>
-&emsp;&emsp;过程：<br>
-&emsp;&emsp;&emsp;&emsp;1. 查找符号表中是否已有key<br>
-&emsp;&emsp;&emsp;&emsp;2. 如果存在→更新对应的值为value<br>
-&emsp;&emsp;&emsp;&emsp;3. 如果不存在→创建一个新的键值对插入符号表<br>
-&emsp;&emsp;特点：<br>
-&emsp;&emsp;&emsp;&emsp;◦ 会修改符号表<br>
-&emsp;&emsp;&emsp;&emsp;◦ 如果键已存在，则覆盖原来的值<br>
-&emsp;&emsp;&emsp;&emsp;◦ 复杂度取决于符号表实现：<br>
-&emsp;&emsp;&emsp;&emsp;▪ 链表：最坏 O(N)<br>
-&emsp;&emsp;&emsp;&emsp;▪ 有序数组（插入需要移动元素）：O(N)<br>
-&emsp;&emsp;&emsp;&emsp;▪ 哈希表：平均 O(1)<br>
+&emsp;&emsp;&emsp;&emsp;作用：在符号表中插入一个新的键值对(key,value)，或者更新已存在键对应的值。<br>
+&emsp;&emsp;&emsp;&emsp;输入：一个键key和对应值 value<br>
+&emsp;&emsp;&emsp;&emsp;输出：通常无返回值（更新符号表）<br>
+&emsp;&emsp;&emsp;&emsp;过程：<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;1. 查找符号表中是否已有key<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;2. 如果存在→更新对应的值为value<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;3. 如果不存在→创建一个新的键值对插入符号表<br>
+&emsp;&emsp;&emsp;&emsp;特点：<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;◦ 会修改符号表<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;◦ 如果键已存在，则覆盖原来的值<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;◦ 复杂度取决于符号表实现：<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;▪ 链表：最坏 O(N)<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;▪ 有序数组（插入需要移动元素）：O(N)<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;▪ 哈希表：平均 O(1)<br>
 示意：<br>
 
 ```text
@@ -156,36 +156,36 @@ st.put("apple",2);// 更新
 
 - API:<br>
 &emsp;&emsp;1.符号表（ST）的基本API<br>
-&emsp;&emsp;符号表是一种键值对存储结构，可以存储key→value：<br>
-&emsp;&emsp;&emsp;&emsp;• put(Key key,Value val)：将键key与值val关联起来。如果键已经存在，会覆盖原来的值。<br>
-&emsp;&emsp;&emsp;&emsp;• get(Key key)：返回键key对应的值，如果不存在则返回null。<br>
-&emsp;&emsp;&emsp;&emsp;• contains(Key key)：判断符号表中是否包含键key，就是判断这个 key 在符号表里“有没有”<br>
-&emsp;&emsp;&emsp;&emsp;• delete(Key key)：从符号表中删除键key。<br>
-&emsp;&emsp;&emsp;&emsp;• isEmpty()：判断符号表是否为空。<br>
-&emsp;&emsp;&emsp;&emsp;• size()：返回符号表中键值对的数量。<br>
-&emsp;&emsp;&emsp;&emsp;• keys()：返回符号表中所有键的集合（一般是可迭代的）。<br>
-&emsp;&emsp;这些方法构成了操作符号表的“接口”，也就是API。<br>
+&emsp;&emsp;&emsp;&emsp;符号表是一种键值对存储结构，可以存储key→value：<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• put(Key key,Value val)：将键key与值val关联起来。如果键已经存在，会覆盖原来的值。<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• get(Key key)：返回键key对应的值，如果不存在则返回null。<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• contains(Key key)：判断符号表中是否包含键key，就是判断这个 key 在符号表里“有没有”<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• delete(Key key)：从符号表中删除键key。<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• isEmpty()：判断符号表是否为空。<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• size()：返回符号表中键值对的数量。<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• keys()：返回符号表中所有键的集合（一般是可迭代的）。<br>
+&emsp;&emsp;&emsp;&emsp;这些方法构成了操作符号表的“接口”，也就是API。<br>
 &emsp;&emsp;2.集合（SET）的基本API<br>
-&emsp;&emsp;集合是一种只关心键的存在性，不关心值的数据结构：<br>
-&emsp;&emsp;&emsp;&emsp;• add(Key key)：将键加入集合。<br>
-&emsp;&emsp;&emsp;&emsp;• delete(Key key)：从集合中删除键。<br>
-&emsp;&emsp;&emsp;&emsp;• contains(Key key)：判断集合中是否包含某个键。<br>
-&emsp;&emsp;&emsp;&emsp;• isEmpty()：集合是否为空。<br>
-&emsp;&emsp;&emsp;&emsp;• size()：集合中键的数量。<br>
-&emsp;&emsp;&emsp;&emsp;• toString()：返回集合的字符串表示（调试用）。<br>
-&emsp;&emsp;SET类可以基于符号表实现，忽略值或者使用占位对象作为值。<br>
+&emsp;&emsp;&emsp;&emsp;集合是一种只关心键的存在性，不关心值的数据结构：<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• add(Key key)：将键加入集合。<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• delete(Key key)：从集合中删除键。<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• contains(Key key)：判断集合中是否包含某个键。<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• isEmpty()：集合是否为空。<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• size()：集合中键的数量。<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• toString()：返回集合的字符串表示（调试用）。<br>
+&emsp;&emsp;&emsp;&emsp;SET类可以基于符号表实现，忽略值或者使用占位对象作为值。<br>
 &emsp;&emsp;3.有序符号表的扩展API（Red-Black BST支持）<br>
-&emsp;&emsp;如果符号表使用红黑树实现，还可以提供以下操作：
-&emsp;&emsp;&emsp;&emsp;• min()：最小键。<br>
-&emsp;&emsp;&emsp;&emsp;• max()：最大键。<br>
-&emsp;&emsp;&emsp;&emsp;• floor(Key key)：小于等于key的最大键。<br>
-&emsp;&emsp;&emsp;&emsp;• ceiling(Key key)：大于等于key的最小键。<br>
-&emsp;&emsp;&emsp;&emsp;• deleteMin()/deleteMax()：删除最小/最大键。<br>
-&emsp;&emsp;&emsp;&emsp;• rank(Key key)：返回小于key的键的数量。<br>
-&emsp;&emsp;&emsp;&emsp;• select(int k)：返回排名为k的键。<br>
-&emsp;&emsp;&emsp;&emsp;• size(Key lo, Key hi)：返回在区间[lo, hi]之间的键的数量。<br>
-&emsp;&emsp;&emsp;&emsp;• keys(Key lo, Key hi)：返回区间[lo, hi]内的键集合。<br>
-&emsp;&emsp;这些都是有序符号表提供的高级查询功能<br>
+&emsp;&emsp;&emsp;&emsp;如果符号表使用红黑树实现，还可以提供以下操作：
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• min()：最小键。<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• max()：最大键。<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• floor(Key key)：小于等于key的最大键。<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• ceiling(Key key)：大于等于key的最小键。<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• deleteMin()/deleteMax()：删除最小/最大键。<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• rank(Key key)：返回小于key的键的数量。<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• select(int k)：返回排名为k的键。<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• size(Key lo, Key hi)：返回在区间[lo, hi]之间的键的数量。<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• keys(Key lo, Key hi)：返回区间[lo, hi]内的键集合。<br>
+&emsp;&emsp;&emsp;&emsp;这些都是有序符号表提供的高级查询功能<br>
 
 ## Binary search Symbol Table
 BinarySearchST：使用有序数组存储，通过二分查找寻找key,二分查找（Binary Search）非常快，但它只能在“静态、有序”的数组上使用,如果符号表需要频繁插入，就必须用更高级的结构，例如二叉查找树、红黑树或散列表,但如果你的数据不需要插入，只需要查找,例如：身份证数据库、课本给的例子、词典,那么有序数组+二分查找=最快方案
@@ -215,9 +215,9 @@ SequentialSearchST：使用 Linked List（链表）存储，通过从头到尾�
 &emsp;&emsp;例如查找key=K：<br>
 &emsp;&emsp;&emsp;&emsp;1. 如果当前结点是null → 没找到（未命中）<br>
 &emsp;&emsp;&emsp;&emsp;2. 否则比较 key 和当前结点的键：<br>
-&emsp;&emsp;&emsp;&emsp;◦ key < x.key → 去左子树找<br>
-&emsp;&emsp;&emsp;&emsp;◦ key > x.key → 去右子树找<br>
-&emsp;&emsp;&emsp;&emsp;◦ key==x.key → 找到，返回 x.val<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;◦ key < x.key → 去左子树找<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;◦ key > x.key → 去右子树找<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;◦ key==x.key → 找到，返回 x.val<br>
 &emsp;&emsp;查找的路径就是从根一路往下，直到命中或遇到空链接。<br>
 
 - 3.插入put(key,val) 怎么做？<br>
@@ -372,6 +372,7 @@ BST 的结构和快速排序非常像：<br>
 ```
 
 <br>
+
 &emsp;&emsp;② 3-节点（3-node）<br>
 &emsp;&emsp;&emsp;&emsp;• 2 个关键字<br>
 &emsp;&emsp;&emsp;&emsp;• 3 个孩子指针<br>
@@ -387,17 +388,17 @@ BST 的结构和快速排序非常像：<br>
 插入时节点可能分裂（split）<br>
 如果插入导致节点变成4-node（临时有3个key）→就把它分裂成一个2-node+一个 2-node，并把中间的key往上送。<br>
 Example:插入：10, 20, 30<br>
-Step1：插入 10<br>
-&emsp;&emsp;[10]<br>
-Step2：插入 20<br>
-&emsp;&emsp;可以放进同一个节点 → 变成 3-节点<br>
-&emsp;&emsp;[10 | 20]<br>
-Step3：插入 30<br>
-&emsp;&emsp;现在成了临时 4-节点：[10 | 20 | 30] → 必须分裂！<br>
-&emsp;&emsp;分裂规则：<br>
-&emsp;&emsp;&emsp;&emsp;• 中间 key（20）上升<br>
-&emsp;&emsp;&emsp;&emsp;• 左节点 [10]<br>
-&emsp;&emsp;&emsp;&emsp;• 右节点 [30]<br>
+&emsp;&emsp;Step1：插入 10<br>
+&emsp;&emsp;&emsp;&emsp;[10]<br>
+&emsp;&emsp;Step2：插入 20<br>
+&emsp;&emsp;&emsp;&emsp;可以放进同一个节点 → 变成 3-节点<br>
+&emsp;&emsp;&emsp;&emsp;[10 | 20]<br>
+&emsp;&emsp;Step3：插入 30<br>
+&emsp;&emsp;&emsp;&emsp;现在成了临时 4-节点：[10 | 20 | 30] → 必须分裂！<br>
+&emsp;&emsp;&emsp;&emsp;分裂规则：<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• 中间 key（20）上升<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• 左节点 [10]<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• 右节点 [30]<br>
 结果变成：<br>
 
 ```text
@@ -423,6 +424,7 @@ Step3：插入 30<br>
 ```
 
 <br>
+
 &emsp;&emsp;②根节点必须是黑色<br>
 &emsp;&emsp;③所有叶子（NULL节点）都是黑色,在理论定义中，空指针视为黑色节点。<br>
 &emsp;&emsp;④如果一个节点是红色，它的孩子必须是黑色,这个叫不能连续两个红色节点。<br>
@@ -454,17 +456,17 @@ Step3：插入 30<br>
 - 2-3-4树中的自顶向下删除最小键：核心思想<br>
 目标：在沿着左链向下找最小键时 永远不要遇到 2-节点，因为删除只能在叶子执行，而如果叶子只剩 1 个 key（2-节点），删除后它会变成空节点，这是非法的！<br>
 为了做到这一点，需要三种操作：<br>
-情况 1：如果左子不是 2-节点 → OK<br>
-继续向下走。<br>
-情况 2：左子是 2-节点、右兄弟不是 2-节点 → 借键<br>
-从兄弟那里borrow：<br>
-&emsp;&emsp;• 兄弟 ↓ 给父<br>
-&emsp;&emsp;• 父 ↓ 给左子<br>
-&emsp;&emsp;• 左子变成 3-节点（够删除）<br>
-B树的平衡不是要求每个节点 key 数相同，而是叶子节点在同一层，非根节点 key 数合法，借键操作只是局部调整 key，树的高度和叶子层数不变，删除后的树仍然满足 B 树性质<br>
-情况 3：左子和兄弟都是 2-节点 → 合并<br>
-把[左子] + 父的最小键 + [兄弟]合并成一个“临时 4-节点”。<br>
-这让父节点“掉一个键”（从 3-节点变 2-节点，或从 4-节点变 3-节点）。<br>
+&emsp;&emsp;情况 1：如果左子不是 2-节点 → OK<br>
+&emsp;&emsp;&emsp;&emsp;继续向下走。<br>
+&emsp;&emsp;情况 2：左子是 2-节点、右兄弟不是 2-节点 → 借键<br>
+&emsp;&emsp;&emsp;&emsp;从兄弟那里borrow：<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• 兄弟 ↓ 给父<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• 父 ↓ 给左子<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• 左子变成 3-节点（够删除）<br>
+&emsp;&emsp;B树的平衡不是要求每个节点 key 数相同，而是叶子节点在同一层，非根节点 key 数合法，借键操作只是局部调整 key，树的高度和叶子层数不变，删除后的树仍然满足 B 树性质<br>
+&emsp;&emsp;情况 3：左子和兄弟都是 2-节点 → 合并<br>
+&emsp;&emsp;&emsp;&emsp;把[左子] + 父的最小键 + [兄弟]合并成一个“临时 4-节点”。<br>
+&emsp;&emsp;这让父节点“掉一个键”（从 3-节点变 2-节点，或从 4-节点变 3-节点）。<br>
 
 ## LeftLeaningRedBlack
 左倾红黑树（Left-Leaning Red-Black Tree，简称 LLRB）是一种特殊的二叉搜索树（BST），它通过红色和黑色链接 + 旋转 + 颜色翻转来保持树的平衡。<br>
@@ -472,8 +474,8 @@ B树的平衡不是要求每个节点 key 数相同，而是叶子节点在同�
 首先，普通红黑树允许红色链接出现在左边或者右边,但左倾红黑树不允许这种右倾红色链接，红色链接必须向左倾斜。，因此叫 Left-Leaning（左倾）。<br>
 - 2. 左倾红黑树的三个重要规则<br>
 规则一：红色链接只能向左倾斜<br>
-不能出现右红左黑的情况。<br>
-错误：<br>
+&emsp;&emsp;不能出现右红左黑的情况。<br>
+&emsp;&emsp;错误：<br>
 
 ```text
     10
@@ -482,9 +484,9 @@ B树的平衡不是要求每个节点 key 数相同，而是叶子节点在同�
 ```
 
 <br>
-需要通过 rotateLeft() 修复。<br>
+&emsp;&emsp;需要通过 rotateLeft() 修复。<br>
 规则二：不能出现连续两个左红链接<br>
-例如：<br>
+&emsp;&emsp;例如：<br>
 
 ```text
        30 (BLACK)
@@ -495,10 +497,10 @@ B树的平衡不是要求每个节点 key 数相同，而是叶子节点在同�
 ```
 
 <br>
-这表示连续两个红色链接。<br>
-需要通过 rotateRight() 修复。<br>
+&emsp;&emsp;这表示连续两个红色链接。<br>
+&emsp;&emsp;需要通过 rotateRight() 修复。<br>
 规则三：左右链接同时为红色时，进行颜色翻转<br>
-例如：<br>
+&emsp;&emsp;例如：<br>
 
 ```text
        20 (BLACK)
@@ -507,12 +509,13 @@ B树的平衡不是要求每个节点 key 数相同，而是叶子节点在同�
 ```
 
 <br>
-这是4-node。<br>
-需要我们通过flipColors(h);进行分裂。<br>
+&emsp;&emsp;这是4-node。<br>
+&emsp;&emsp;需要我们通过flipColors(h);进行分裂。<br>
+
 - 3. 为什么需要左倾？<br>
-关键是：把复杂的 2-3 树结构统一表示成普通二叉树。<br>
-普通 BST 的一个节点只能保存一个 Key<br>
-例如：<br>
+&emsp;&emsp;关键是：把复杂的 2-3 树结构统一表示成普通二叉树。<br>
+&emsp;&emsp;普通 BST 的一个节点只能保存一个 Key<br>
+&emsp;&emsp;&emsp;&emsp;例如：<br>
 
 ```text
        20
@@ -521,14 +524,14 @@ B树的平衡不是要求每个节点 key 数相同，而是叶子节点在同�
 ```
 
 <br>
-每个节点只存一个数字。<br>
-但是在 2-3 树中，一个节点可能包含两个 Key：<br>
-       [10 | 20]<br>
-它的意思是：<br>
-&emsp;&emsp;- 比 10 小的值放左边。<br>
-&emsp;&emsp;- 10 到 20 之间的值放中间。<br>
-&emsp;&emsp;- 比 20 大的值放右边。<br>
-例如：<br>
+&emsp;&emsp;&emsp;&emsp;每个节点只存一个数字。<br>
+&emsp;&emsp;但是在 2-3 树中，一个节点可能包含两个 Key：<br>
+&emsp;&emsp;&emsp;&emsp;[10 | 20]<br>
+&emsp;&emsp;&emsp;&emsp;它的意思是：<br>
+&emsp;&emsp;&emsp;&emsp;- 比 10 小的值放左边。<br>
+&emsp;&emsp;&emsp;&emsp;- 10 到 20 之间的值放中间。<br>
+&emsp;&emsp;&emsp;&emsp;- 比 20 大的值放右边。<br>
+&emsp;&emsp;&emsp;&emsp;例如：<br>
 
 ```text
              [10 | 20]
@@ -537,10 +540,10 @@ B树的平衡不是要求每个节点 key 数相同，而是叶子节点在同�
 ```
 
 <br>
-注意：[10 | 20] 只有一个节点，但是里面有两个 Key。<br>
-普通 BST 无法直接表示这种节点,因为 BST 的一个节点只能保存一个 Key。<br>
-所以我们需要把：[10 | 20]<br>
-转换成两个普通 BST 节点：<br>
+&emsp;&emsp;&emsp;&emsp;注意：[10 | 20] 只有一个节点，但是里面有两个 Key。<br>
+&emsp;&emsp;普通 BST 无法直接表示这种节点,因为 BST 的一个节点只能保存一个 Key。<br>
+&emsp;&emsp;所以我们需要把：[10 | 20]<br>
+&emsp;&emsp;转换成两个普通 BST 节点：<br>
 
 ```text
          20
@@ -549,11 +552,11 @@ B树的平衡不是要求每个节点 key 数相同，而是叶子节点在同�
 ```
 
 <br>
-现在：<br>
-&emsp;&emsp;- 20 是一个节点。<br>
-&emsp;&emsp;- 10 是另一个节点。<br>
-但是出现了一个问题：我们怎么告诉计算机，10 和 20 原本属于同一个 2-3 树节点，而不是两个独立的节点？这时候就需要红色链接了。<br>
-因此，LLRB 使用红色链接来表示两个 Key 属于同一个逻辑节点：<br>
+&emsp;&emsp;现在：<br>
+&emsp;&emsp;&emsp;&emsp;- 20 是一个节点。<br>
+&emsp;&emsp;&emsp;&emsp;- 10 是另一个节点。<br>
+&emsp;&emsp;但是出现了一个问题：我们怎么告诉计算机，10 和 20 原本属于同一个 2-3 树节点，而不是两个独立的节点？这时候就需要红色链接了。<br>
+&emsp;&emsp;因此，LLRB 使用红色链接来表示两个 Key 属于同一个逻辑节点：<br>
 
 ```text
        20 (BLACK)
@@ -562,7 +565,7 @@ B树的平衡不是要求每个节点 key 数相同，而是叶子节点在同�
 ```
 
 <br>
-这里的 10 和 20 实际上代表一个 2-node/3-node 结构中的 3-node：[10 | 20]<br>
+&emsp;&emsp;这里的 10 和 20 实际上代表一个 2-node/3-node 结构中的 3-node：[10 | 20]<br>
 
 ```text
 2-3 树：          
@@ -574,8 +577,8 @@ LLRB：
 ```
 
 <br>
-它们表达的是同一个逻辑结构。<br>
-而且规定红色链接统一向左，避免同一个逻辑节点出现左右两种表示方式，这样就更容易实现插入、删除和查找。<br>
+&emsp;&emsp;它们表达的是同一个逻辑结构。<br>
+&emsp;&emsp;而且规定红色链接统一向左，避免同一个逻辑节点出现左右两种表示方式，这样就更容易实现插入、删除和查找。<br>
 - 4. 三个操作分别做什么？<br>
 
 |Java方法	     |  作用	  |      什么时候使用                   |
