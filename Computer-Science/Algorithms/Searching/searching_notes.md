@@ -133,7 +133,7 @@ System.out.println("apple出现次数："+val);
 
 <br>
 
-&emsp;&emsp;2.put(key,value)——插入/更新操作<br>
+&emsp;&emsp;&emsp;&emsp;2.put(key,value)——插入/更新操作<br>
 &emsp;&emsp;&emsp;&emsp;作用：在符号表中插入一个新的键值对(key,value)，或者更新已存在键对应的值。<br>
 &emsp;&emsp;&emsp;&emsp;输入：一个键key和对应值 value<br>
 &emsp;&emsp;&emsp;&emsp;输出：通常无返回值（更新符号表）<br>
