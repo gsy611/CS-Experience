@@ -71,8 +71,8 @@ this.next = next;
 &emsp;&emsp;&emsp;&emsp;◦ 如果遍历结束未找到 → 返回 null。<br>
 &emsp;&emsp;• put(key, val)：<br>
 &emsp;&emsp;&emsp;&emsp;◦ 遍历链表查找键：<br>
-&emsp;&emsp;&emsp;&emsp;找到 → 更新值<br>
-&emsp;&emsp;&emsp;&emsp;未找到 → 创建新节点插入链表头<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;找到 → 更新值<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;未找到 → 创建新节点插入链表头<br>
 
 ```text
 public Value get(Key key) {
@@ -89,6 +89,7 @@ first = new Node(key, val, first);
 ```
 
 <br>
+
 &emsp;&emsp;• 顺序查找（Sequential Search）：<br>
 &emsp;&emsp;&emsp;&emsp;◦ 从头到尾遍历链表，依次比较每个节点的键。<br>
 &emsp;&emsp;&emsp;&emsp;◦ 适合小规模符号表，代码实现简单。<br>
@@ -130,6 +131,7 @@ System.out.println("apple出现次数："+val);
 ```
 
 <br>
+
 &emsp;&emsp;2.put(key,value)——插入/更新操作<br>
 &emsp;&emsp;&emsp;&emsp;作用：在符号表中插入一个新的键值对(key,value)，或者更新已存在键对应的值。<br>
 &emsp;&emsp;&emsp;&emsp;输入：一个键key和对应值 value<br>
@@ -238,6 +240,7 @@ SequentialSearchST：使用 Linked List（链表）存储，通过从头到尾�
 ```
 
 <br>
+
 首先，从根节点开始比较：<br>
 &emsp;&emsp;- key < x.key → 去左子树找。<br>
 &emsp;&emsp;- key > x.key → 去右子树找。<br>
@@ -256,6 +259,7 @@ SequentialSearchST：使用 Linked List（链表）存储，通过从头到尾�
 ```
 
 <br>
+
 删除后：<br>
 
 ```text
@@ -267,6 +271,7 @@ SequentialSearchST：使用 Linked List（链表）存储，通过从头到尾�
 ```
 
 <br>
+
 做法：直接删除该节点，让父节点对应的链接变成 null<br>
 
 情况 2：目标节点只有一个子节点<br>
@@ -281,6 +286,7 @@ SequentialSearchST：使用 Linked List（链表）存储，通过从头到尾�
 ```
 
 <br>
+
 删除后：<br>
 
 ```text
@@ -292,6 +298,7 @@ SequentialSearchST：使用 Linked List（链表）存储，通过从头到尾�
 ```
 
 <br>
+
 做法：让目标节点的父节点直接连接它唯一的子节点。<br>
 也就是说：<br>
 &emsp;&emsp;- 只有左子树 → 用左子树替代目标节点。<br>
@@ -309,6 +316,7 @@ SequentialSearchST：使用 Linked List（链表）存储，通过从头到尾�
 ```
 
 <br>
+
 这种情况比较特殊，因为不能随便选择一个子节点替代 E，否则可能破坏 BST 的排序规则。<br>
 通常采用以下步骤：<br>
 &emsp;&emsp;1. 找到目标节点右子树中的最小节点（Minimum of Right Subtree）<br>
@@ -326,6 +334,7 @@ SequentialSearchST：使用 Linked List（链表）存储，通过从头到尾�
 ```
 
 <br>
+
 为什么选择 F？<br>
 因为 F 是 E 的右子树中最小的 Key：<br>
 &emsp;&emsp;- F > E，所以它可以替代 E<br>
@@ -385,6 +394,7 @@ BST 的结构和快速排序非常像：<br>
 ```
 
 <br>
+
 插入时节点可能分裂（split）<br>
 如果插入导致节点变成4-node（临时有3个key）→就把它分裂成一个2-node+一个 2-node，并把中间的key往上送。<br>
 Example:插入：10, 20, 30<br>
@@ -437,6 +447,7 @@ Example:插入：10, 20, 30<br>
 ```
 
 <br>
+
 这是一条关键规则！<br>
 &emsp;&emsp;⑤ 从任意节点到其所有叶子节点的路径上，黑色节点数相同,这种数量叫黑高（black-height）,它保证了树不会变得太歪，保持平衡性。<br>
 
@@ -484,6 +495,7 @@ Example:插入：10, 20, 30<br>
 ```
 
 <br>
+
 &emsp;&emsp;需要通过 rotateLeft() 修复。<br>
 规则二：不能出现连续两个左红链接<br>
 &emsp;&emsp;例如：<br>
@@ -497,6 +509,7 @@ Example:插入：10, 20, 30<br>
 ```
 
 <br>
+
 &emsp;&emsp;这表示连续两个红色链接。<br>
 &emsp;&emsp;需要通过 rotateRight() 修复。<br>
 规则三：左右链接同时为红色时，进行颜色翻转<br>
@@ -509,6 +522,7 @@ Example:插入：10, 20, 30<br>
 ```
 
 <br>
+
 &emsp;&emsp;这是4-node。<br>
 &emsp;&emsp;需要我们通过flipColors(h);进行分裂。<br>
 
@@ -524,6 +538,7 @@ Example:插入：10, 20, 30<br>
 ```
 
 <br>
+
 &emsp;&emsp;&emsp;&emsp;每个节点只存一个数字。<br>
 &emsp;&emsp;但是在 2-3 树中，一个节点可能包含两个 Key：<br>
 &emsp;&emsp;&emsp;&emsp;[10 | 20]<br>
@@ -540,6 +555,7 @@ Example:插入：10, 20, 30<br>
 ```
 
 <br>
+
 &emsp;&emsp;&emsp;&emsp;注意：[10 | 20] 只有一个节点，但是里面有两个 Key。<br>
 &emsp;&emsp;普通 BST 无法直接表示这种节点,因为 BST 的一个节点只能保存一个 Key。<br>
 &emsp;&emsp;所以我们需要把：[10 | 20]<br>
@@ -552,6 +568,7 @@ Example:插入：10, 20, 30<br>
 ```
 
 <br>
+
 &emsp;&emsp;现在：<br>
 &emsp;&emsp;&emsp;&emsp;- 20 是一个节点。<br>
 &emsp;&emsp;&emsp;&emsp;- 10 是另一个节点。<br>
@@ -565,6 +582,7 @@ Example:插入：10, 20, 30<br>
 ```
 
 <br>
+
 &emsp;&emsp;这里的 10 和 20 实际上代表一个 2-node/3-node 结构中的 3-node：[10 | 20]<br>
 
 ```text
@@ -577,6 +595,7 @@ LLRB：
 ```
 
 <br>
+
 &emsp;&emsp;它们表达的是同一个逻辑结构。<br>
 &emsp;&emsp;而且规定红色链接统一向左，避免同一个逻辑节点出现左右两种表示方式，这样就更容易实现插入、删除和查找。<br>
 - 4. 三个操作分别做什么？<br>
