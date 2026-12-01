@@ -178,7 +178,7 @@ st.put("apple",2);// 更新
 &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• toString()：返回集合的字符串表示（调试用）。<br>
 &emsp;&emsp;&emsp;&emsp;SET类可以基于符号表实现，忽略值或者使用占位对象作为值。<br>
 &emsp;&emsp;3.有序符号表的扩展API（Red-Black BST支持）<br>
-&emsp;&emsp;&emsp;&emsp;如果符号表使用红黑树实现，还可以提供以下操作：
+&emsp;&emsp;&emsp;&emsp;如果符号表使用红黑树实现，还可以提供以下操作：<br>
 &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• min()：最小键。<br>
 &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• max()：最大键。<br>
 &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• floor(Key key)：小于等于key的最大键。<br>
@@ -230,7 +230,7 @@ SequentialSearchST：使用 Linked List（链表）存储，通过从头到尾�
 &emsp;&emsp;沿路径往下走→到空链接→插入→再沿路径往上更新N<br>
 
 - 4.删除(delet)怎么做？<br>
-例如删除 key = E：<br>
+&emsp;&emsp;例如删除 key = E：<br>
 
 ```text
         E
@@ -242,11 +242,11 @@ SequentialSearchST：使用 Linked List（链表）存储，通过从头到尾�
 
 <br>
 
-首先，从根节点开始比较：<br>
-&emsp;&emsp;- key < x.key → 去左子树找。<br>
-&emsp;&emsp;- key > x.key → 去右子树找。<br>
-&emsp;&emsp;- key == x.key → 找到目标节点，开始删除。<br>
-找到目标节点后，分为三种情况：<br>
+&emsp;&emsp;首先，从根节点开始比较：<br>
+&emsp;&emsp;&emsp;&emsp;- key < x.key → 去左子树找。<br>
+&emsp;&emsp;&emsp;&emsp;- key > x.key → 去右子树找。<br>
+&emsp;&emsp;&emsp;&emsp;- key == x.key → 找到目标节点，开始删除。<br>
+&emsp;&emsp;找到目标节点后，分为三种情况：<br>
 
 情况 1：目标节点没有子节点（Leaf Node）<br>
 例如删除 A：<br>
