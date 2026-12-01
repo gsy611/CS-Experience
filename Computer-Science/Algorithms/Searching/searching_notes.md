@@ -2,9 +2,191 @@
 
 ## Symbol Table（符号表）
 是一种数据结构，用于存储 Key-Value Pairs<br>
-每个数据由两部分组成：<br>
-- Key：键，用于识别和查找数据。<br>
-- Value：值，与 Key 对应的数据。<br>
+- 每个数据由两部分组成：<br>
+Key：键，用于识别和查找数据。<br>
+Value：值，与 Key 对应的数据。<br>
+在符号表中，判断一个键是否存在，首先要定义对象的等价性, 就是判断“这个键和已有键是否相等”=判断“你要找的 key”和“已有 key”是不是同一个,在 Java 中，标准做法是使用equals()方法判断两个对象是否“逻辑上相等”:<br>
+
+```text
+String a=new String("abc");
+String b=new String("abc");
+System.out.println(a==b);//false，==比较引用地址
+System.out.println(a.equals(b));//true，equals比较内容
+```
+
+Java中每个对象都继承了equals()方法：<br>
+    • 标准类型：如 Integer、Double、String 已实现 equals()<br>
+    • 自定义类型：必须重写equals() 方法。<br>
+- 核心操作:<br>
+(1) 最大键和最小键<br>
+    • min()/max()：查询最小/最大键。<br>
+    • deleteMin()/deleteMax()：删除最小/最大键及对应值。<br>
+    • 类似 优先队列（Priority Queue）的操作，但符号表 不允许重复键。<br>
+(2) 向下取整和向上取整<br>
+    • floor(key)：小于等于key的最大键。<br>
+    • ceiling(key)：大于等于key的最小键。<br>
+(3) 排名和选择<br>
+    • rank(key)：小于key的键的数量。<br>
+    • select(k)：排名为k的键。<br>
+(4)范围查找（Range Search）<br>
+查询两个键之间的所有键或数量。<br>
+方法：<br>
+size(lo, hi)：范围内键的数量<br>
+keys(lo, hi)：范围内的所有键<br>
+在数据库或大型数据应用中非常实用<br>
+rank(key) :返回小于 key 的键的数量,用来判断 key 在有序符号表中的“位置”或排名。例如如果有序表 [A,B,C,D]，rank(C)=2，因为有两个键<C（A、B）<br>
+select(k) :返回排名为 k 的键,根据“排名”找键。例如select(2)=C（假设从0开始计数）。<br>
+- 符号表在处理大型文本（如单词频率统计）时的性能问题:<br>
+两个关键因素影响性能<br>
+    1. 总单词数（N）<br>
+        ◦ 每个单词都需要进行一次查找 (get())。<br>
+        ◦ 所以处理时间和输入文本的单词总量直接相关。<br>
+    2. 不同单词数/键的数量（M）<br>
+        ◦ 每个不同单词都需要插入符号表 (put())。<br>
+        ◦ 符号表的大小最终为不同单词数。<br>
+        ◦ 查找性能也依赖符号表当前的大小。<br>
+也就是说，总时间复杂度大致取决于两部分：处理总单词数 * 查找复杂度+插入不同单词数 * 插入复杂度。<br>
+- 基于无序链表实现符号表:<br>
+1.链表实现符号表的基本原理<br>
+    • 使用链表节点（Node）存储键值对(Key,Value)。<br>
+    • Node类：<br>
+
+```text
+private class Node {
+Key key;
+Value val;
+Node next;
+public Node(Key key, Value val, Node next) {
+this.key = key;
+this.val = val;
+this.next = next;
+}
+}
+```
+
+<br>
+    • get(key)：<br>
+        ◦ 从链表头开始顺序遍历每个节点。<br>
+        ◦ 如果 key.equals(x.key) 成功 → 返回值。<br>
+        ◦ 如果遍历结束未找到 → 返回 null。<br>
+    • put(key, val)：<br>
+        ◦ 遍历链表查找键：<br>
+            ▪ 找到 → 更新值<br>
+            ▪ 未找到 → 创建新节点插入链表头<br>
+
+```text
+public Value get(Key key) {
+for (Node x=first;x!=null;x =x.next)
+if (key.equals(x.key)) return x.val;
+return null;
+}
+
+public void put(Key key, Value val) {
+for (Node x = first; x != null; x = x.next)
+if (key.equals(x.key)) { x.val = val; return; }
+first = new Node(key, val, first);
+}
+```
+
+<br>
+    • 顺序查找（Sequential Search）：<br>
+        ◦ 从头到尾遍历链表，依次比较每个节点的键。<br>
+        ◦ 适合小规模符号表，代码实现简单。<br>
+2.性能分析<br>
+    1. 未命中查找 / 插入：<br>
+        ◦ 查找一个不存在的键，需要访问链表中 N 个节点。<br>
+        ◦ 插入新键前，需要检查是否已存在 → 也需 N 次比较。<br>
+        ◦ 插入 N 个不同键 → 总比较次数约为 N²/2。<br>
+    2. 命中查找：<br>
+        ◦ 查找已经存在的键：<br>
+            ▪ 最坏情况需要 N 次比较。<br>
+        ◦ 平均情况（随机命中）：<br>
+            ▪ 平均比较次数 ≈ N/2。<br>
+
+- get and put:<br>
+1.get(key)——查找操作<br>
+作用：根据给定的键key查询符号表中对应的值value。<br>
+    • 输入：一个键 key<br>
+    • 输出：对应的值value（如果存在）或者null（如果键不存在）<br>
+    • 过程：<br>
+        1. 遍历符号表中的键（顺序查找或其他结构）<br>
+        2. 对比每个键是否等于key（使用equals()或compareTo()）<br>
+意思是：遍历符号表中所有“键”（entries的key部分），看它是不是等于调用get(key)或put(key,value)时传入的那个key<br>
+        3. 找到→返回对应值<br>
+        4. 找不到→返回null<br>
+    • 特点：<br>
+        ◦ 不会修改符号表<br>
+        ◦ 是只读操作<br>
+        ◦ 复杂度取决于符号表实现：<br>
+            ▪ 链表：O(N)<br>
+            ▪ 有序数组（二分查找）：O(log N)<br>
+            ▪ 哈希表：平均 O(1)<br>
+示意：<br>
+
+```text
+Value val=st.get("apple");
+if(val!=null) 
+System.out.println("apple出现次数："+val);
+```
+
+<br>
+2.put(key,value)——插入/更新操作<br>
+作用：在符号表中插入一个新的键值对(key,value)，或者更新已存在键对应的值。<br>
+    • 输入：一个键key和对应值 value<br>
+    • 输出：通常无返回值（更新符号表）<br>
+    • 过程：<br>
+        1. 查找符号表中是否已有key<br>
+        2. 如果存在→更新对应的值为value<br>
+        3. 如果不存在→创建一个新的键值对插入符号表<br>
+    • 特点：<br>
+        ◦ 会修改符号表<br>
+        ◦ 如果键已存在，则覆盖原来的值<br>
+        ◦ 复杂度取决于符号表实现：<br>
+            ▪ 链表：最坏 O(N)<br>
+            ▪ 有序数组（插入需要移动元素）：O(N)<br>
+            ▪ 哈希表：平均 O(1)<br>
+示意：<br>
+
+```text
+st.put("apple",1);// 插入
+st.put("apple",2);// 更新
+```
+
+<br>
+
+- API:
+1.符号表（ST）的基本API<br>
+符号表是一种键值对存储结构，可以存储key→value：<br>
+    • put(Key key,Value val)：将键key与值val关联起来。如果键已经存在，会覆盖原来的值。<br>
+    • get(Key key)：返回键key对应的值，如果不存在则返回null。<br>
+    • contains(Key key)：判断符号表中是否包含键key，就是判断这个 key 在符号表里“有没有”<br>
+    • delete(Key key)：从符号表中删除键key。<br>
+    • isEmpty()：判断符号表是否为空。<br>
+    • size()：返回符号表中键值对的数量。<br>
+    • keys()：返回符号表中所有键的集合（一般是可迭代的）。<br>
+这些方法构成了操作符号表的“接口”，也就是API。<br>
+2.集合（SET）的基本API<br>
+集合是一种只关心键的存在性，不关心值的数据结构：<br>
+    • add(Key key)：将键加入集合。<br>
+    • delete(Key key)：从集合中删除键。<br>
+    • contains(Key key)：判断集合中是否包含某个键。<br>
+    • isEmpty()：集合是否为空。<br>
+    • size()：集合中键的数量。<br>
+    • toString()：返回集合的字符串表示（调试用）。<br>
+SET类可以基于符号表实现，忽略值或者使用占位对象作为值。<br>
+3.有序符号表的扩展API（Red-Black BST支持）<br>
+如果符号表使用红黑树实现，还可以提供以下操作：
+    • min()：最小键。<br>
+    • max()：最大键。<br>
+    • floor(Key key)：小于等于key的最大键。<br>
+    • ceiling(Key key)：大于等于key的最小键。<br>
+    • deleteMin()/deleteMax()：删除最小/最大键。<br>
+    • rank(Key key)：返回小于key的键的数量。<br>
+    • select(int k)：返回排名为k的键。<br>
+    • size(Key lo, Key hi)：返回在区间[lo, hi]之间的键的数量。<br>
+    • keys(Key lo, Key hi)：返回区间[lo, hi]内的键集合。<br>
+这些都是有序符号表提供的高级查询功能<br>
+
 ## Binary search Symbol Table
 BinarySearchST：使用有序数组存储，通过二分查找寻找key,二分查找（Binary Search）非常快，但它只能在“静态、有序”的数组上使用,如果符号表需要频繁插入，就必须用更高级的结构，例如二叉查找树、红黑树或散列表,但如果你的数据不需要插入，只需要查找,例如：身份证数据库、课本给的例子、词典,那么有序数组+二分查找=最快方案
 
