@@ -94,16 +94,16 @@ first = new Node(key, val, first);
 &emsp;&emsp;• 顺序查找（Sequential Search）：<br>
 &emsp;&emsp;&emsp;&emsp;◦ 从头到尾遍历链表，依次比较每个节点的键。<br>
 &emsp;&emsp;&emsp;&emsp;◦ 适合小规模符号表，代码实现简单。<br>
-&emsp;&emsp;2.性能分析<br>
-&emsp;&emsp;&emsp;&emsp;1. 未命中查找 / 插入：<br>
-&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;◦ 查找一个不存在的键，需要访问链表中 N 个节点。<br>
-&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;◦ 插入新键前，需要检查是否已存在 → 也需 N 次比较。<br>
-&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;◦ 插入 N 个不同键 → 总比较次数约为 N²/2。<br>
-&emsp;&emsp;&emsp;&emsp;2. 命中查找：<br>
-&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;◦ 查找已经存在的键：<br>
-&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;▪ 最坏情况需要 N 次比较。<br>
-&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;◦ 平均情况（随机命中）：<br>
-&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;▪ 平均比较次数 ≈ N/2。<br>
+&emsp;&emsp;&emsp;&emsp;2.性能分析<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;1. 未命中查找 / 插入：<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;◦ 查找一个不存在的键，需要访问链表中 N 个节点。<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;◦ 插入新键前，需要检查是否已存在 → 也需 N 次比较。<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;◦ 插入 N 个不同键 → 总比较次数约为 N²/2。<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;2. 命中查找：<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;◦ 查找已经存在的键：<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;▪ 最坏情况需要 N 次比较。<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;◦ 平均情况（随机命中）：<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;▪ 平均比较次数 ≈ N/2。<br>
 
 - get and put:<br>
 &emsp;&emsp;1.get(key)——查找操作<br>
@@ -134,20 +134,20 @@ System.out.println("apple出现次数："+val);
 <br>
 
 &emsp;&emsp;&emsp;&emsp;2.put(key,value)——插入/更新操作<br>
-&emsp;&emsp;&emsp;&emsp;作用：在符号表中插入一个新的键值对(key,value)，或者更新已存在键对应的值。<br>
-&emsp;&emsp;&emsp;&emsp;输入：一个键key和对应值 value<br>
-&emsp;&emsp;&emsp;&emsp;输出：通常无返回值（更新符号表）<br>
-&emsp;&emsp;&emsp;&emsp;过程：<br>
-&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;1. 查找符号表中是否已有key<br>
-&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;2. 如果存在→更新对应的值为value<br>
-&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;3. 如果不存在→创建一个新的键值对插入符号表<br>
-&emsp;&emsp;&emsp;&emsp;特点：<br>
-&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;◦ 会修改符号表<br>
-&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;◦ 如果键已存在，则覆盖原来的值<br>
-&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;◦ 复杂度取决于符号表实现：<br>
-&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;▪ 链表：最坏 O(N)<br>
-&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;▪ 有序数组（插入需要移动元素）：O(N)<br>
-&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;▪ 哈希表：平均 O(1)<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;作用：在符号表中插入一个新的键值对(key,value)，或者更新已存在键对应的值。<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;输入：一个键key和对应值 value<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;输出：通常无返回值（更新符号表）<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;过程：<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;1. 查找符号表中是否已有key<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;2. 如果存在→更新对应的值为value<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;3. 如果不存在→创建一个新的键值对插入符号表<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;特点：<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;◦ 会修改符号表<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;◦ 如果键已存在，则覆盖原来的值<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;◦ 复杂度取决于符号表实现：<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;▪ 链表：最坏 O(N)<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;▪ 有序数组（插入需要移动元素）：O(N)<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;▪ 哈希表：平均 O(1)<br>
 示意：<br>
 
 ```text
