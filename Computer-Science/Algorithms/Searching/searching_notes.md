@@ -383,9 +383,9 @@ BST 的结构和快速排序非常像：<br>
 
 <br>
 
-&emsp;&emsp;② 3-节点（3-node）<br>
-&emsp;&emsp;&emsp;&emsp;• 2 个关键字<br>
-&emsp;&emsp;&emsp;&emsp;• 3 个孩子指针<br>
+&emsp;&emsp;&emsp;&emsp;② 3-节点（3-node）<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• 2 个关键字<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• 3 个孩子指针<br>
 结构：<br>
 
 ```text
@@ -396,8 +396,8 @@ BST 的结构和快速排序非常像：<br>
 
 <br>
 
-插入时节点可能分裂（split）<br>
-如果插入导致节点变成4-node（临时有3个key）→就把它分裂成一个2-node+一个 2-node，并把中间的key往上送。<br>
+&emsp;&emsp;&emsp;&emsp;插入时节点可能分裂（split）<br>
+&emsp;&emsp;&emsp;&emsp;如果插入导致节点变成4-node（临时有3个key）→就把它分裂成一个2-node+一个 2-node，并把中间的key往上送。<br>
 Example:插入：10, 20, 30<br>
 &emsp;&emsp;Step1：插入 10<br>
 &emsp;&emsp;&emsp;&emsp;[10]<br>
@@ -436,9 +436,9 @@ Example:插入：10, 20, 30<br>
 
 <br>
 
-&emsp;&emsp;②根节点必须是黑色<br>
-&emsp;&emsp;③所有叶子（NULL节点）都是黑色,在理论定义中，空指针视为黑色节点。<br>
-&emsp;&emsp;④如果一个节点是红色，它的孩子必须是黑色,这个叫不能连续两个红色节点。<br>
+&emsp;&emsp;&emsp;&emsp;②根节点必须是黑色<br>
+&emsp;&emsp;&emsp;&emsp;③所有叶子（NULL节点）都是黑色,在理论定义中，空指针视为黑色节点。<br>
+&emsp;&emsp;&emsp;&emsp;④如果一个节点是红色，它的孩子必须是黑色,这个叫不能连续两个红色节点。<br>
 不允许这种情况：<br>
 
 ```text
@@ -450,7 +450,7 @@ Example:插入：10, 20, 30<br>
 <br>
 
 这是一条关键规则！<br>
-&emsp;&emsp;⑤ 从任意节点到其所有叶子节点的路径上，黑色节点数相同,这种数量叫黑高（black-height）,它保证了树不会变得太歪，保持平衡性。<br>
+&emsp;&emsp;&emsp;&emsp;⑤ 从任意节点到其所有叶子节点的路径上，黑色节点数相同,这种数量叫黑高（black-height）,它保证了树不会变得太歪，保持平衡性。<br>
 
 - 插入：只需要确保“到达底部前不出现4-节点”<br>
 &emsp;&emsp;• 插入算法只在沿着查找路径向下处理“临时 4-节点”→确保往下走时不会遇到满节点，没有位置插入。<br>
@@ -498,8 +498,8 @@ Example:插入：10, 20, 30<br>
 <br>
 
 &emsp;&emsp;需要通过 rotateLeft() 修复。<br>
-规则二：不能出现连续两个左红链接<br>
-&emsp;&emsp;例如：<br>
+&emsp;&emsp;规则二：不能出现连续两个左红链接<br>
+&emsp;&emsp;&emsp;&emsp;例如：<br>
 
 ```text
        30 (BLACK)
@@ -511,10 +511,10 @@ Example:插入：10, 20, 30<br>
 
 <br>
 
-&emsp;&emsp;这表示连续两个红色链接。<br>
-&emsp;&emsp;需要通过 rotateRight() 修复。<br>
-规则三：左右链接同时为红色时，进行颜色翻转<br>
-&emsp;&emsp;例如：<br>
+&emsp;&emsp;&emsp;&emsp;这表示连续两个红色链接。<br>
+&emsp;&emsp;&emsp;&emsp;需要通过 rotateRight() 修复。<br>
+&emsp;&emsp;规则三：左右链接同时为红色时，进行颜色翻转<br>
+&emsp;&emsp;&emsp;&emsp;例如：<br>
 
 ```text
        20 (BLACK)
@@ -524,8 +524,8 @@ Example:插入：10, 20, 30<br>
 
 <br>
 
-&emsp;&emsp;这是4-node。<br>
-&emsp;&emsp;需要我们通过flipColors(h);进行分裂。<br>
+&emsp;&emsp;&emsp;&emsp;这是4-node。<br>
+&emsp;&emsp;&emsp;&emsp;需要我们通过flipColors(h);进行分裂。<br>
 
 - 3. 为什么需要左倾？<br>
 &emsp;&emsp;关键是：把复杂的 2-3 树结构统一表示成普通二叉树。<br>
