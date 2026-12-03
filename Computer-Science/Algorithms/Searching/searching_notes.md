@@ -758,8 +758,9 @@ hash=(R*hash+s.charAt(i))%M;
 &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;◦ 索引类用例（一个键对应多个值） → 可以在值中用 Queue 或 SET 保存所有值<br>
 &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;◦ 稀疏矩阵或向量 → 使用 HashST<Integer, Double> 保存非零元素<br>
 &emsp;&emsp;4.Java 标准库对应关系<br>
+
 |数据结构        |    Java 类                                       |
 |---------------|-------------------------------------------------|
 |红黑树          |     TreeMap                                     |     
 |拉链法散列表     |    HashMap                                      |
-|线性探测散列表   |    可用 HashMap 或自己实现 LinearProbingHashST     |
+|线性探测散列表    |    可用 HashMap 或自己实现 LinearProbingHashST    |
