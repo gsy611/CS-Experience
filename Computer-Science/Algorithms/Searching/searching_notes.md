@@ -642,18 +642,18 @@ hash=(R*hash+s.charAt(i))%M;
 &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• 每个字符（16 位）都参与计算<br>
 &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• R通常选31（小素数，不易溢出，效果好）<br>
 &emsp;&emsp;&emsp;&emsp;Java的String.hashCode() 就是类似的写法。<br>
-&emsp;&emsp;3.4.1.5 多字段组合键的哈希<br>
-&emsp;&emsp;&emsp;&emsp;例如Date（包含 day、month、year）：hash=((day * R + month) * R + year) % M;和字符串一样，把多字段混合成一个整数。<br>
-&emsp;&emsp;3.4.1.6Java规则<br>
-&emsp;&emsp;&emsp;&emsp;Java中每个对象都有.hashCode()方法：<br>
-&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• 如果a.equals(b)==true→必须满足a.hashCode()==b.hashCode()<br>
-&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• 反过来不一定（哈希碰撞）<br>
-&emsp;&emsp;&emsp;&emsp;自定义类必须重写：<br>
-&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;equals()<br>
-&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;hashCode()<br>
-&emsp;&emsp;&emsp;&emsp;否则默认使用对象地址 → 一般没意义。<br>
-&emsp;&emsp;3.4.1.7 hashCode → 数组索引<br>
-&emsp;&emsp;&emsp;&emsp;Java Hash Table 典型写法：(x.hashCode() & 0x7fffffff) % M;0x7fffffff 把符号位变成正数。<br>
+&emsp;&emsp;&emsp;&emsp;3.4.1.5 多字段组合键的哈希<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;例如Date（包含 day、month、year）：hash=((day * R + month) * R + year) % M;和字符串一样，把多字段混合成一个整数。<br>
+&emsp;&emsp;&emsp;&emsp;3.4.1.6Java规则<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;Java中每个对象都有.hashCode()方法：<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• 如果a.equals(b)==true→必须满足a.hashCode()==b.hashCode()<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• 反过来不一定（哈希碰撞）<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;自定义类必须重写：<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;equals()<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;hashCode()<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;否则默认使用对象地址 → 一般没意义。<br>
+&emsp;&emsp;&emsp;&emsp;3.4.1.7 hashCode → 数组索引<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;Java Hash Table 典型写法：(x.hashCode() & 0x7fffffff) % M;0x7fffffff 把符号位变成正数。<br>
 - 拉链法Separate Chaining<br>
 &emsp;&emsp;拉链法=哈希表数组的每个格子存一条链表。<br>
 &emsp;&emsp;插入：<br>
