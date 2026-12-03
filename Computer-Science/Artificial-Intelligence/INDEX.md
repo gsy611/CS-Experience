@@ -5,6 +5,7 @@
 - [searching](AI-Fundamentals/searching.md)
 - [games](AI-Fundamentals/games.md)
 - [约束满足问题](AI-Fundamentals/约束满足问题.md)
+- [逻辑智能体](AI-Fundamentals/逻辑智能体.md)
 
 ## 2. Large Language Models
 
