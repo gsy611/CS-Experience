@@ -624,11 +624,11 @@ LLRB：
 |均匀性     |    不同键尽可能均匀落在 0~M-1 上   |
 &emsp;&emsp;hashCode() 的作用是：把“任意类型的对象”快速映射成一个整数，用来在哈希表中定位位置，从而实现快速查找。<br>
 - 不同类型键的典型例子<br>
-&emsp;&emsp;3.4.1.2正整数的哈希：除留余数法<br>
+&emsp;&emsp;3.4.1.2 正整数的哈希：除留余数法<br>
 &emsp;&emsp;&emsp;&emsp;最常用：h(k)=k%M，且M应该是素数。<br>
 &emsp;&emsp;&emsp;&emsp;为什么？<br>
 &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• 防止“周期性”结构，例如最后几位重复、IP地址分布不均、电话区号不均等。<br>
-&emsp;&emsp;3.4.1.4字符串的哈希<br>
+&emsp;&emsp;3.4.1.4 字符串的哈希<br>
 &emsp;&emsp;&emsp;&emsp;经典 Horner 算法：<br>
 
 ```text
@@ -644,7 +644,7 @@ hash=(R*hash+s.charAt(i))%M;
 &emsp;&emsp;&emsp;&emsp;Java的String.hashCode() 就是类似的写法。<br>
 &emsp;&emsp;&emsp;&emsp;3.4.1.5 多字段组合键的哈希<br>
 &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;例如Date（包含 day、month、year）：hash=((day * R + month) * R + year) % M;和字符串一样，把多字段混合成一个整数。<br>
-&emsp;&emsp;&emsp;&emsp;3.4.1.6Java规则<br>
+&emsp;&emsp;&emsp;&emsp;3.4.1.6 Java规则<br>
 &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;Java中每个对象都有.hashCode()方法：<br>
 &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• 如果a.equals(b)==true→必须满足a.hashCode()==b.hashCode()<br>
 &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• 反过来不一定（哈希碰撞）<br>
