@@ -616,6 +616,7 @@ LLRB：
 &emsp;&emsp;1. 拉链法（Chain/Separate Chaining）<br>
 &emsp;&emsp;2. 线性探测（Linear Probing）<br>
 - 一个好的哈希函数必须：<br>
+
 |条件       |         含义                   |     
 |----------|--------------------------------|     
 |一致性     |    相同键→相同哈希值              |  
@@ -667,6 +668,7 @@ hash=(R*hash+s.charAt(i))%M;
 &emsp;&emsp;&emsp;&emsp;假设：<br>
 &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• 散列表大小M=5<br>
 &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• 每个字符的散列值由书中给出：<br>
+
 |字符      |      hash 值 (mod 5)       |
 |---------|----------------------------|
 |S        |           2                |
@@ -718,6 +720,7 @@ hash=(R*hash+s.charAt(i))%M;
 &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;⑧ 插入 M，hash(M)=4<br>
 &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;添加到链表头：4: M → H → C → R<br>
 &emsp;&emsp;&emsp;&emsp;最终的散列表（拉链法）<br>
+
 |索引     |      链表内容       |
 |--------|--------------------|
 |0:      |          A→E       |
