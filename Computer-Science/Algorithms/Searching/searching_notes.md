@@ -606,3 +606,160 @@ LLRB：
 |rotateLeft(h)	|  左旋	     |   右边出现红色链接，左边没有红色链接    |
 |rotateRight(h)	|  右旋	     |    出现连续两个左红链接               |
 |flipColors(h)	| 颜色翻转	  |    左右链接都是红色，分裂 4-node      |
+
+## 散列表
+
+- 散列查找的两步<br>
+&emsp;&emsp;第一步：哈希函数 (Hash Function)：将任意类型的键→映射为数组索引（0到M-1）<br>
+&emsp;&emsp;第二步：碰撞处理：不同键可能映射到相同索引（不可避免），必须处理冲突。<br>
+- 两种方法：<br>
+&emsp;&emsp;1. 拉链法（Chain/Separate Chaining）<br>
+&emsp;&emsp;2. 线性探测（Linear Probing）<br>
+- 一个好的哈希函数必须：<br>
+|条件       |         含义                    |     
+|----------|---------------------------------|     
+|一致性     |    相同键→相同哈希值               |  
+|高效性     |         计算快                   |
+|均匀性     |    不同键尽可能均匀落在 0~M-1 上    |
+&emsp;&emsp;hashCode() 的作用是：把“任意类型的对象”快速映射成一个整数，用来在哈希表中定位位置，从而实现快速查找。<br>
+- 不同类型键的典型例子<br>
+&emsp;&emsp;3.4.1.2正整数的哈希：除留余数法<br>
+&emsp;&emsp;&emsp;&emsp;最常用：h(k)=k%M，且M应该是素数。<br>
+&emsp;&emsp;&emsp;&emsp;为什么？<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• 防止“周期性”结构，例如最后几位重复、IP地址分布不均、电话区号不均等。<br>
+&emsp;&emsp;3.4.1.4字符串的哈希<br>
+&emsp;&emsp;&emsp;&emsp;经典 Horner 算法：<br>
+
+```text
+Int hash=0;
+for (int i=0;i<s.length();i++)
+hash=(R*hash+s.charAt(i))%M;
+```
+
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;解释：<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• 把字符串当成R进制整数<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• 每个字符（16 位）都参与计算<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• R通常选31（小素数，不易溢出，效果好）<br>
+&emsp;&emsp;&emsp;&emsp;Java的String.hashCode() 就是类似的写法。<br>
+&emsp;&emsp;3.4.1.5 多字段组合键的哈希<br>
+&emsp;&emsp;&emsp;&emsp;例如Date（包含 day、month、year）：hash=((day * R + month) * R + year) % M;和字符串一样，把多字段混合成一个整数。<br>
+&emsp;&emsp;3.4.1.6Java规则<br>
+&emsp;&emsp;&emsp;&emsp;Java中每个对象都有.hashCode()方法：<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• 如果a.equals(b)==true→必须满足a.hashCode()==b.hashCode()<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• 反过来不一定（哈希碰撞）<br>
+&emsp;&emsp;&emsp;&emsp;自定义类必须重写：<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;equals()<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;hashCode()<br>
+&emsp;&emsp;&emsp;&emsp;否则默认使用对象地址 → 一般没意义。<br>
+&emsp;&emsp;3.4.1.7 hashCode → 数组索引<br>
+&emsp;&emsp;&emsp;&emsp;Java Hash Table 典型写法：(x.hashCode() & 0x7fffffff) % M;0x7fffffff 把符号位变成正数。<br>
+- 拉链法Separate Chaining<br>
+&emsp;&emsp;拉链法=哈希表数组的每个格子存一条链表。<br>
+&emsp;&emsp;插入：<br>
+&emsp;&emsp;&emsp;&emsp;1. 哈希→找到索引i<br>
+&emsp;&emsp;&emsp;&emsp;2. 把键值对放入第i条链表<br>
+&emsp;&emsp;查找：<br>
+&emsp;&emsp;&emsp;&emsp;1. 哈希→找链表<br>
+&emsp;&emsp;&emsp;&emsp;2. 在链表中顺序查找<br>
+&emsp;&emsp;平均链表长度：N/M,如果M合理大（比如接近 N），链表平均长度常数级 → 查找性能优秀。<br>
+&emsp;&emsp;Example:<br>
+&emsp;&emsp;&emsp;&emsp;我们要把下面8个键存进一个散列表：S,E,A,R,C,H,X,M<br>
+&emsp;&emsp;&emsp;&emsp;假设：<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• 散列表大小M=5<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• 每个字符的散列值由书中给出：<br>
+|字符      |      hash 值 (mod 5)       |
+|---------|----------------------------|
+|S        |           2                |
+|E        |           0                |
+|A        |           0                | 
+|R        |           4                | 
+|C        |           4                | 
+|H        |           4                | 
+|X        |           2                | 
+|M        |           4                | 
+
+&emsp;&emsp;&emsp;&emsp;步骤 1：创建 5 条链表<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;索引 0–4，每一个都先为空：<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;0: null<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;1: null<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;2: null<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;3: null<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;4: null<br>
+&emsp;&emsp;&emsp;&emsp;步骤 2：依次插入键<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;① 插入 S，hash(S)=2<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;2: S →<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;表变成：<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;0: null<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;1: null<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;2: S<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;3: null<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;4: null<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;② 插入 E，hash(E)=0<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;0: E →<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;变成：<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;0: E<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;1: null<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;2: S<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;3: null<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;4: null<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;③ 插入 A，hash(A)=0<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;S与E发生冲突吗？不，因为hash(A)=0，只与E在同链表。<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;链表0现在：<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;0:A→E,符号表通常头插法，所以 A 在链表头部）<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;④ 插入R，hash(R)=4<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;4: R →<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;⑤ 插入 C，hash(C)=4<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;插入链表头：<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;4: C → R<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;⑥ 插入 H，hash(H)=4<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;插入链表头：4: H → C → R<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;⑦ 插入 X，hash(X)=2<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;链表 2 原本有 S，所以插入头部：2: X → S<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;⑧ 插入 M，hash(M)=4<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;添加到链表头：4: M → H → C → R<br>
+&emsp;&emsp;&emsp;&emsp;最终的散列表（拉链法）<br>
+|索引     |      链表内容       |
+|--------|--------------------|
+|0:      |          A→E       |
+|1:      |          null      |
+|2:      |          X→S       |
+|3:      |          null      |
+|4:      |        M→H→C→R     |
+
+- 我应该使用符号表的哪种实现:<br>
+&emsp;&emsp;1.散列表（Hash Table）<br>
+&emsp;&emsp;&emsp;&emsp;实现示例：HashST、HashMap<br>
+&emsp;&emsp;&emsp;&emsp;优点：<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• 查找时间接近常数（O(1) 平均）<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• 插入也很快<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• 代码简单，适合键是标准类型或可以高效散列的类型<br>
+&emsp;&emsp;&emsp;&emsp;缺点：<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• 不支持有序操作（如范围查找、排序、rank/select）<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• 最坏情况性能可能退化（但实际很少遇到）<br>
+&emsp;&emsp;&emsp;&emsp;适用场景：<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• 数据量大且查找频繁（例如 DNS、文件索引、PageRank 稀疏向量）<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• 不需要顺序操作<br>
+&emsp;&emsp;2.二叉查找树/红黑树<br>
+&emsp;&emsp;&emsp;&emsp;实现示例：ST、TreeMap<br>
+&emsp;&emsp;&emsp;&emsp;优点：<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• 支持有序操作（min/max、rank/select、范围查找）<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• 红黑树保证最坏情况性能 O(log N)<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• 不需要设计散列函数<br>
+&emsp;&emsp;&emsp;&emsp;缺点：<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• 插入/查找平均速度比散列表慢<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• 代码稍复杂<br>
+&emsp;&emsp;&emsp;&emsp;适用场景：<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• 需要保持键有序<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• 需要频繁执行范围查询或排序<br>
+&emsp;&emsp;3.选择原则总结<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• 首选散列表：当你只关心查找/插入速度且键没有特别顺序要求时<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• 首选红黑树：当你需要有序操作、最坏情况性能保证或键是长字符串且难以散列时<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• 特殊场景：<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;◦ 索引类用例（一个键对应多个值） → 可以在值中用 Queue 或 SET 保存所有值<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;◦ 稀疏矩阵或向量 → 使用 HashST<Integer, Double> 保存非零元素<br>
+&emsp;&emsp;4.Java 标准库对应关系<br>
+|数据结构        |    Java 类                                       |
+|---------------|-------------------------------------------------|
+|红黑树          |     TreeMap                                     |     
+|拉链法散列表     |    HashMap                                      |
+|线性探测散列表   |    可用 HashMap 或自己实现 LinearProbingHashST     |
