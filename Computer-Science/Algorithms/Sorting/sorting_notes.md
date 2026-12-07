@@ -1,7 +1,7 @@
 # 各种sorting algorithms
 
 ## Selection Sort
-- Definition:Selection sort repeatedly selects the smallest (or largest) element from the unsorted part of the array and swaps it with the first unsorted element
+- Definition:Selection sort repeatedly selects the smallest (or largest) element from the unsorted part of the array and swaps it with the first unsorted element<br>
 
 |轮次 | i(当前要放最小值的位置)   | 未排序部分      | 找到最小值       |交换操作              | 数组状态
 |---|---|---|---|---|---|
@@ -12,28 +12,28 @@
 | 5     |4                     |8               |8                无                 |2 4 6 7 8
 
 ## Insertion Sort
-- 定义：插入排序通过将每个新元素插入到其正确位置，一次一个元素地构建数组的有序部分。它将当前元素与有序部分中的元素进行比较，并将较大的元素向右移动。
+- 定义：插入排序通过将每个新元素插入到其正确位置，一次一个元素地构建数组的有序部分。它将当前元素与有序部分中的元素进行比较，并将较大的元素向右移动。<br>
 
-- 假设数组为 A = [5, 2, 4, 6, 1, 3]。
-步骤：
-&emsp;&emsp;1. 初始状态，第一元素5认为是已排序区 [5]
-&emsp;&emsp;2. 取第二元素2，将它插入已排序区[5]→[2,5]。
-&emsp;&emsp;3. 取第三元素4，插入[2,5]→[2,4,5]。
-&emsp;&emsp;4. 取第四元素6，插入[2,4,5]→[2,4,5,6]。
-&emsp;&emsp;5. 取第五元素1，插入[2,4,5,6]→[1,2,4,5,6]。
-&emsp;&emsp;6. 取第六元素3，插入[1,2,4,5,6]→[1,2,3,4,5,6]。
-每次插入都是找到合适的位置，保证左边有序。
+- 假设数组为 A = [5, 2, 4, 6, 1, 3]。<br>
+步骤：<br>
+&emsp;&emsp;1. 初始状态，第一元素5认为是已排序区 [5]<br>
+&emsp;&emsp;2. 取第二元素2，将它插入已排序区[5]→[2,5]。<br>
+&emsp;&emsp;3. 取第三元素4，插入[2,5]→[2,4,5]。<br>
+&emsp;&emsp;4. 取第四元素6，插入[2,4,5]→[2,4,5,6]。<br>
+&emsp;&emsp;5. 取第五元素1，插入[2,4,5,6]→[1,2,4,5,6]。<br>
+&emsp;&emsp;6. 取第六元素3，插入[1,2,4,5,6]→[1,2,3,4,5,6]。<br>
+每次插入都是找到合适的位置，保证左边有序。<br>
 
 ## Shell sorting
-- 定义：希尔排序是插入排序的改进版。它的工作原理是先比较相距较远的元素，然后逐渐缩小元素之间的间距，直到列表排序完成
-- Core Idea：Divide the array into groups using a gap, sort each group, and gradually reduce the gap until it becomes 1.
-- Basic Steps:
-&emsp;&emsp;1. Choose a gap value (usually n/2, where n is the array length).
-&emsp;&emsp;2. Divide the array into groups according to the gap.
-&emsp;&emsp;3. Perform insertion sort within each group.
-&emsp;&emsp;4. Reduce the gap (usually gap = gap / 2).
-&emsp;&emsp;5. Repeat the process until gap = 1
-- 例子
+- 定义：希尔排序是插入排序的改进版。它的工作原理是先比较相距较远的元素，然后逐渐缩小元素之间的间距，直到列表排序完成<br>
+- Core Idea：Divide the array into groups using a gap, sort each group, and gradually reduce the gap until it becomes 1.<br>
+- Basic Steps:<br>
+&emsp;&emsp;1. Choose a gap value (usually n/2, where n is the array length).<br>
+&emsp;&emsp;2. Divide the array into groups according to the gap.<br>
+&emsp;&emsp;3. Perform insertion sort within each group.<br>
+&emsp;&emsp;4. Reduce the gap (usually gap = gap / 2).<br>
+&emsp;&emsp;5. Repeat the process until gap = 1<br>
+- 例子<br>
 数组：8 5 3 7 6 2 9<br>
 数组长度n = 7<br>
 所以：gap = n/2 = 3<br>
@@ -83,8 +83,8 @@
 &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;2 3 5 6 7 8 9<br>
 
 ## Merge sorting:
-- 定义：将两个有序数组合并成一个更大的有序数组。这一操作直接引出了一种简单的递归排序方法，称为归并排序：对数组进行排序，将其分成两半，分别对这两半进行递归排序，然后合并结果。
-- 原地归并排序（in-place merge）：
+- 定义：将两个有序数组合并成一个更大的有序数组。这一操作直接引出了一种简单的递归排序方法，称为归并排序：对数组进行排序，将其分成两半，分别对这两半进行递归排序，然后合并结果。<br>
+- 原地归并排序（in-place merge）：<br>
 假设有数组：<br>
 [8, 3, 5, 2, 9, 1]<br>
 &emsp;&emsp;① 分（Divide）<br>
