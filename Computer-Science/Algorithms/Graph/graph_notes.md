@@ -322,3 +322,149 @@ else if (w != u)hasCycle = true;<br>
 &emsp;&emsp;• 相邻点颜色必须不同<br>
 &emsp;&emsp;• 若发现相邻点同色 → 不是二分图<br>
 数学等价：图可二分 ⇔ 图中不存在奇环<br>
+
+# 有向图
+
+- 什么是有向图（Digraph）<br>
+核心区别一句话：<br>
+&emsp;&emsp;无向图：边是双向的<br>
+&emsp;&emsp;有向图：边是单向的（有序对）<br>
+&emsp;&emsp;&emsp;&emsp;• 边表示为 v → w<br>
+&emsp;&emsp;&emsp;&emsp;• v 是起点（from / tail）<br>
+&emsp;&emsp;&emsp;&emsp;• w 是终点（to / head）<br>
+
+重要术语<br>
+
+|名称              |              含义                          |
+|------------------|-------------------------------------------|
+|出度 outdegree    |      从 v 指出去的边数                       |          
+|入度 indegree     |      指向 v 的边数                          |
+|有向路径           |      所有边方向一致                          |  
+|有向环             |     起点 = 终点的有向路径                    | 
+|DAG               |     有向无环图（Directed Acyclic Graph）    |   
+
+有向图中：v 能到 w，不代表 w 能到 v<br>
+
+- 有向环Vs无向环<br>
+无向环（Undirected Cycle）:<br>
+&emsp;&emsp;定义：<br>
+&emsp;&emsp;&emsp;&emsp;在无向图中，存在一条路径：<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• 从某个顶点出发<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• 不重复边<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• 最后回到该顶点<br>
+
+```text
+A — B
+|   |
+D — C
+```
+
+<br>
+A–B–C–D–A 是一个无向环<br>
+
+&emsp;&emsp;特点:<br>
+&emsp;&emsp;&emsp;&emsp;• 只要“能绕一圈”<br>
+&emsp;&emsp;&emsp;&emsp;• 不考虑方向（因为没方向）<br>
+
+有向环（Directed Cycle）:<br>
+&emsp;&emsp;定义:<br>
+&emsp;&emsp;&emsp;&emsp;在有向图中，存在一条路径：<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• 完全沿着箭头方向<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• 从某个顶点出发<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• 回到自己<br>
+
+```text
+A → B → C
+↑       ↓
+└───---─┘
+```
+
+<br>
+A → B → C → A 是有向环<br>
+
+&emsp;&emsp;特点:<br>
+&emsp;&emsp;&emsp;&emsp;• 方向非常关键<br>
+&emsp;&emsp;&emsp;&emsp;• 反着走不算<br>
+
+- 有向环 & DAG(有向无环)<br>
+为什么环很重要？<br>
+&emsp;&emsp;• 有环 → 任务无法安排<br>
+&emsp;&emsp;• 无环 → 可以拓扑排序<br>
+
+
+- 有向图中的“可达性”：<br>
+可达性（Reachability）：从某个（或某些）起点出发，顺着有向边，能到达哪些顶点？<br>
+关键点：只能沿着箭头方向走
+
+单点可达性:从 s 出发，能到哪些点？<br>
+用DFS，和无向图代码几乎一样,只是方向必须顺着边走,DirectedDFS(G, s)<br>
+
+多点可达性:从一组起点 sources，能到哪些点？<br>
+用于：<br>
+&emsp;&emsp;• 垃圾回收（GC）<br>
+&emsp;&emsp;• 权限 / 依赖分析<br>
+
+实际应用：垃圾回收（Mark–Sweep）<br>
+&emsp;&emsp;• 顶点 = 对象<br>
+&emsp;&emsp;• 边 = 引用<br>
+&emsp;&emsp;• 从根对象出发，引用DFS<br>
+&emsp;&emsp;• 没被标记的 → 回收<br>
+
+GC 两个阶段<br>
+&emsp;&emsp;1.Mark（标记）<br>
+&emsp;&emsp;&emsp;&emsp;• 从根对象集合出发<br>
+&emsp;&emsp;&emsp;&emsp;• 沿着“引用关系” DFS / BFS<br>
+&emsp;&emsp;&emsp;&emsp;• 标记所有 可达对象<br>
+&emsp;&emsp;这一步 = 多点可达性<br>
+&emsp;&emsp;2.Sweep（清除）<br>
+&emsp;&emsp;&emsp;&emsp;• 扫描所有对象<br>
+&emsp;&emsp;&emsp;&emsp;• 没被标记的对象 → 回收<br>
+
+- 拓扑排序（Topological Sort）<br>
+给一个 DAG（有向无环图） 的所有顶点排一个线性顺序，使得对每一条有向边 u → v，u 一定排在 v 前面。<br>
+当且仅当图是 DAG，才能拓扑排序<br>
+拓扑排序 = DFS 的逆后序（reverse postorder）<br>
+实现流程：<br>
+&emsp;&emsp;1. 先检测是否有环<br>
+&emsp;&emsp;2. 对 DAG 做 DFS<br>
+&emsp;&emsp;3. 输出 reversePost<br>
+
+应用场景<br>
+
+|场景            |            含义          |
+|---------------|--------------------------|
+|课程安排         |           先修课         |
+|任务调度         |           依赖关系       | 
+|Java 继承       |           extends       |
+|编译依赖         |           模块顺序       |
+
+- 强连通性（Directed Graph 的“连通”）<br>
+定义:强连通分量是有向图的“连通分量”版本<br>
+有向图：<br>
+A → B → C → A<br>
+D → E<br>
+F<br>
+分析：<br>
+&emsp;&emsp;1. {A, B, C}<br>
+&emsp;&emsp;&emsp;&emsp;◦ A → B → C → A<br>
+&emsp;&emsp;&emsp;&emsp;◦ B → C → A → B<br>
+&emsp;&emsp;&emsp;&emsp;◦ C → A → B → C<br>
+&emsp;&emsp;互相可达 → 一个 SCC<br>
+&emsp;&emsp;2. {D, E}<br>
+&emsp;&emsp;&emsp;&emsp;◦ D → E<br>
+&emsp;&emsp;&emsp;&emsp;◦ E 不能到 D<br>
+&emsp;&emsp;互相不可达 → 不是 SCC<br>
+&emsp;&emsp;&emsp;&emsp;◦ 所以 D 和 E 各自是单独的 SCC<br>
+&emsp;&emsp;3. {F}<br>
+&emsp;&emsp;&emsp;&emsp;◦ 单顶点，没有出边 → 单顶点 SCC<br>
+&emsp;&emsp;最终 SCC 集合：<br>
+&emsp;&emsp;&emsp;&emsp;{A,B,C}, {D}, {E}, {F}<br>
+对比:<br>
+
+|概念         |       连通分量 (Connected Component)    |      强连通分量 (Strongly Connected Component, SCC) |
+|------------|----------------------------------------|---------------------------------------------------|
+|图类型       |       无向图                            |      有向图                                        |
+|定义         |      顶点集合内任意两个顶点 存在路径互通    |      顶点集合内任意两个顶点 u, v，u→v 且 v→u           |
+|是否考虑方向  |       不考虑                            |      必须顺着边的方向                                |
+|最大性       |       是最大连通顶点集合                  |      是最大强连通顶点集合                             |   
+|每个顶点归属  |       只属于一个连通分量                  |      只属于一个 SCC                                 |
