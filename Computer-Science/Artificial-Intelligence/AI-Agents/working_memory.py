@@ -4,10 +4,12 @@ class WorkingMemory:
     """
     工作记忆
     特点：
-    1. 纯内存存储
+    1. 纯内存存储,访问速度极快
     2. 容量有限
-    3. 自动清理过期记忆
+    3. TTL自动清理过期记忆
     4. 根据相关性进行搜索
+    5. 存储结构：列表
+    6. 打分方式：关键词 * 时间衰减 * 重要性
     """
     def __init__(self, config):
         self.max_capacity = (
@@ -21,7 +23,7 @@ class WorkingMemory:
     # 添加记忆
     # =========================
     def add(self, memory_item: MemoryItem):
-        self._expire_old_memories()
+        self._expire_old_memories()#先删掉过期的记忆
         # 如果达到最大容量
         if len(self.memories) >= self.max_capacity:
             self._remove_lowest_priority_memory()
@@ -37,6 +39,7 @@ class WorkingMemory:
         **kwargs
     ):
         self._expire_old_memories()
+        # 计算综合分数
         scored_memories = []
         for memory in self.memories:
             keyword_score = (

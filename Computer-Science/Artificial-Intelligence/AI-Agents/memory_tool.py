@@ -1,3 +1,4 @@
+"""实现的是一个MemoryTool,他的作用是提供一个统一的记忆操作接口"""
 from datetime import datetime
 from memory_manager import MemoryManager
 from memory_models import MemoryConfig
@@ -15,22 +16,27 @@ class MemoryTool:
     consolidate
     clear_all
     """
-    def __init__(self,user_id="default_user",memory_config=None,memory_types=None):
+    def __init__(self,user_id="default_user",memory_config=None,memory_types=None):#创建对象时自动执行
         self.user_id=user_id
-        self.memory_config=(memory_config or MemoryConfig())
+        self.memory_config=(memory_config or MemoryConfig())#or 右边会创建一个默认配置。
         if memory_types is None:
             memory_types=["working","episodic","semantic"]
         self.memory_types=(memory_types)
         self.current_session_id=None
-        self.memory_manager(MemoryManager(config=self.memory_config,user_id=user_id,
-                                          enable_working=("working"in memory_types),enable_episodic=("episodic"in memory_types),
-                                          enable_semantic=("semantic"in memory_types),enable_perceptual=("perceptual"in memory_types)))
+        self.memory_manager=MemoryManager(
+            config=self.memory_config,
+            user_id=user_id,
+            enable_working=("working"in memory_types),
+            enable_episodic=("episodic"in memory_types),
+            enable_semantic=("semantic"in memory_types),
+            enable_perceptual=("perceptual"in memory_types)
+            )
     # =========================
     # 统一入口
     # =========================
-    def execute(self,action,**kwargs):
+    def execute(self,action,**kwargs):# **kwargs把字典重新展开成参数
         if action=="add":
-            return self._add_memory(**kwargs)
+            return self._add_memory(**kwargs)# 方法名前的 _ 表示“仅供内部使用”
         elif action=="search":
             return self._search_memory(**kwargs)
         elif action=="summary":
@@ -46,8 +52,7 @@ class MemoryTool:
         elif action == "clear_all":
             return self._clear_all(**kwargs)
         else:
-            return (f"不支持的操作: "
-                f"{action}")
+            return (f"不支持的操作: "f"{action}")
     # =========================
     # ADD
     # =========================
@@ -58,19 +63,15 @@ class MemoryTool:
         importance=0.5,
         file_path=None,
         modality=None,
-        **metadata
+        **metadata # 其他多余的参数都收进 metadata 字典
     ):
-        try:
+        try:#开始捕捉异常
             # 创建Session
             if (
                 self.current_session_id is None
             ):
                 self.current_session_id = (
-                    "session_"
-                    +
-                    datetime.now().strftime(
-                        "%Y%m%d_%H%M%S"
-                    )
+                    "session_"+datetime.now().strftime("%Y%m%d_%H%M%S")
                 )
             # 感知记忆
             if (
@@ -85,7 +86,7 @@ class MemoryTool:
                 )
                 metadata[
                     "modality"
-                ] = inferred
+                ] = inferred #优先用传入的modailty,否则根据扩展名推断
 
                 metadata[
                     "raw_data"
@@ -112,7 +113,7 @@ class MemoryTool:
             )
             return (
                 f"记忆已添加 "
-                f"(ID: "f"{memory_id[:8]}...)"
+                f"(ID: "f"{memory_id[:8]}...)"# 只显示ID的前 8 位
             )
         except Exception as e:
             return (
@@ -277,7 +278,7 @@ class MemoryTool:
                 f"{str(e)}"
             )
     # =========================
-    # CONSOLIDATE
+    # CONSOLIDATE（整合）(将重要的短期记忆提升为长期记忆)
     # =========================
     def _consolidate(
         self,

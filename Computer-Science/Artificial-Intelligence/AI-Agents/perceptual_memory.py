@@ -6,6 +6,9 @@ class PerceptualMemory:
     text
     image
     audio
+    存储结构：按模态分的三个列表
+    无容量限制
+    打分方式：完整匹配 * 重要性
     """
     def __init__(self, config):
         self.memories = {

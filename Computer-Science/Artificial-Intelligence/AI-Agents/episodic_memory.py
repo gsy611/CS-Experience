@@ -6,11 +6,10 @@ from memory_models import (
 class EpisodicMemory:
     """
     情景记忆
-    保存：
-    具体事件
-    时间
-    Session
-    上下文
+    保存：具体事件,时间,Session,上下文
+    存储结构：字典 + 会话索引
+    无容量限制
+    打分方式：(相关性*0.8 + 近因*0.2) * 重要性
     """
     def __init__(self, config):
         self.memories = {}

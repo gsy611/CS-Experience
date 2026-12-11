@@ -12,6 +12,9 @@ class SemanticMemory:
     2. 概念
     3. Entity
     4. Relation
+    存储结构：字典 + 实体 + 关系
+    无容量限制
+    打分方式：(词重合*0.7 + 关系*0.3) * 重要性
     """
     def __init__(self, config):
         self.memories = {}
