@@ -17,7 +17,7 @@
 |void addEdge(v, w)|         加一条 v–w 的边        |
 |Iterable<Integer> adj(v) |   v 的所有邻接点
 
-所有图算法只依赖 adj(v),adj(v)表示：顶点 v 的所有“相邻顶点”的集合。也就是说：和 v 有边直接相连的所有顶点。<br>
+所有图算法只依赖 adj(v),adj(v)表示：顶点 v 的所有“相邻顶点”的集合。也就是说和 v 有边直接相连的所有顶点。<br>
 如果没有adj(v)：<br>
 &emsp;&emsp;• DFS / BFS 不知道下一步往哪走<br>
 &emsp;&emsp;• 要判断“v 和 w 是否相连”，就只能：<br>
