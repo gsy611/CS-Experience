@@ -468,3 +468,278 @@ F<br>
 |是否考虑方向  |       不考虑                            |      必须顺着边的方向                                |
 |最大性       |       是最大连通顶点集合                  |      是最大强连通顶点集合                             |   
 |每个顶点归属  |       只属于一个连通分量                  |      只属于一个 SCC                                 |
+
+# Minimum spanning tress
+- 1.什么是生成树 & 最小生成树<br>
+&emsp;&emsp;生成树（Spanning Tree）<br>
+&emsp;&emsp;&emsp;&emsp;• 包含所有顶点,恰好有 V−1条边<br>
+&emsp;&emsp;&emsp;&emsp;• 无环：不能形成 Cycle（环）<br>
+&emsp;&emsp;&emsp;&emsp;• 连通（Connected）：任意两个顶点之间都能通过路径到达<br>
+&emsp;&emsp;最小生成树（MST）<br>
+&emsp;&emsp;&emsp;&emsp;• 所有生成树中边权和最小的那一棵<br>
+&emsp;&emsp;&emsp;&emsp;• 如果边权都不相同 ⇒ MST 唯一<br>
+
+```text
+假设有图：
+    2
+ A------B
+ | \    |
+6| 3 \  |1
+ |     \|
+ C------D
+    5
+
+顶点：A, B, C, D
+边权分别标在边上
+```
+
+<br>
+Step 1：找生成树<br>
+&emsp;&emsp;生成树要求：<br>
+&emsp;&emsp;&emsp;&emsp;• 必须连通<br>
+&emsp;&emsp;&emsp;&emsp;• 无环<br>
+&emsp;&emsp;&emsp;&emsp;• 包含所有顶点：A、B、C、D,一个都不能少,边数 = 4-1 = 3 条<br>
+&emsp;&emsp;可能的生成树：<br>
+&emsp;&emsp;&emsp;&emsp;1. MST1: {A-B, B-D, A-C} → 边权和 = 2 + 1 + 6 = 9<br>
+&emsp;&emsp;&emsp;&emsp;2. MST2: {A-B, B-D, C-D} → 边权和 = 2 + 1 + 5 = 8<br>
+&emsp;&emsp;&emsp;&emsp;3. MST3: {A-B, A-C, C-D} → 边权和 = 2 + 6 + 5 = 13<br>
+Step 2：找最小生成树<br>
+&emsp;&emsp;• 比较边权和<br>
+&emsp;&emsp;• 最小的是 MST2<br>
+&emsp;&emsp;&emsp;&emsp;◦ 边集合 = {A-B (2), B-D (1), C-D (5)}<br>
+&emsp;&emsp;&emsp;&emsp;◦ 权重和 = 8<br>
+&emsp;&emsp;这就是 最小生成树<br>
+
+- 2.切分定理<br>
+切分（Cut）:把所有顶点分成两个非空、不重叠的集合。<br>
+横切边:一端在第一个集合，另一端在第二个集合的边<br>
+切分定理:在任意一个切分中，权重最小的横切边，一定属于最小生成树。<br>
+证明思路:<br>
+&emsp;&emsp;• 假设最小横切边不在MST<br>
+&emsp;&emsp;• 把它加进去 ⇒ 出现一个环<br>
+&emsp;&emsp;• 环中一定还有一条更重的横切边<br>
+&emsp;&emsp;• 删掉那条更重的边 ⇒ 得到更小权重的生成树,与“最小”矛盾,所以这条边必须在MST中<br>
+
+```text
+假设图：
+    2
+ A—— —— B
+ |      |
+6|      |1
+ |      |
+ C—— —— D
+    5
+```
+
+<br>
+• Step 1：切分<br>
+&emsp;&emsp;◦ 已选顶点：{A}<br>
+&emsp;&emsp;◦ 未选顶点：{B,C,D}<br>
+&emsp;&emsp;&emsp;&emsp;• 横切边：A-B(2), A-C(6)<br>
+&emsp;&emsp;&emsp;&emsp;• 最小横切边：A-B(2) → 加入 MST<br>
+• Step 2：更新切分<br>
+&emsp;&emsp;◦ 已选顶点：{A,B}<br>
+&emsp;&emsp;◦ 未选顶点：{C,D}<br>
+&emsp;&emsp;&emsp;&emsp;• 横切边：B-D(1), A-C(6) → 最小边 B-D(1) → 加入 MST<br>
+&emsp;&emsp;&emsp;&emsp;• 重复直到 MST 完成<br>
+
+- 3.贪心思想<br>
+思想：每一步都选择当前看来最好的选择，希望通过一系列局部最优选择，得到全局最优结果。<br>
+MST可以用贪心算法解决：在 MST 中，我们每一步都尽可能选择权重小的、符合条件的边<br>
+注意：贪心不是不管条件地选最小的边。<br>
+例如 A-D(3) 虽然权重较小，但如果已经选择了 A-B(2) 和 B-D(1)，再选择 A-D(3) 就会形成环。<br>
+因此，选择边必须满足 MST 的要求。<br>
+通用套路：<br>
+&emsp;&emsp;1. 找一个切分<br>
+&emsp;&emsp;2. 选该切分中最小的横切边<br>
+&emsp;&emsp;3. 加入 MST<br>
+&emsp;&emsp;4. 重复直到有 V−1条边<br>
+Prim和Kruskal本质上都在做这件事<br>
+
+- 4.两大经典算法<br>
+&emsp;&emsp;1.Prim 算法（“长一棵树”）：一开始只有一棵包含一个顶点的小树，然后不断向外扩展，最终长成一棵包含所有顶点的树<br>
+&emsp;&emsp;&emsp;&emsp;操作流程<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;1. 选择起点顶点加入MST<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;2. 找横切边（连接 MST 与未加入顶点的边）<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;3. 选择最小边加入MST → 将新的顶点加入S<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;4. 重复步骤2-3，直到MST有V−1 条边<br>
+&emsp;&emsp;&emsp;&emsp;Prim 的 Lazy 和 Eager 两个版本<br>
+
+|版本                   |                     特点                      |
+|----------------------|-----------------------------------------------|
+|Lazy Prim             |          把横切边放进优先队列，取出时检查是否已经失效|
+|Eager Prim            |          用索引优先队列，更快、更省空间            |
+
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;简单理解：
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;Lazy Prim： 队列里可能有一些已经不需要的边。
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;Eager Prim： 及时更新每个顶点的最优连接边，避免保存太多无用边。
+&emsp;&emsp;&emsp;&emsp;时间复杂度:
+|实现	                    |        时间复杂度         |
+|--------------------------|--------------------------|
+|Lazy Prim（二叉堆）	     |        O(E log E)        |
+|Eager Prim（二叉堆）	     |        O(E log V)        |
+&emsp;&emsp;&emsp;&emsp;适合稠密图<br>
+
+例子：
+
+```text
+图：
+     2
+ A ------ B
+ | \      |
+6|  3\    | 1
+ |      \ |
+ C ------ D
+     5
+```
+
+<br>
+&emsp;&emsp;&emsp;&emsp;Step 1：从 A 出发<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• 已加入MST顶点集合:S = {A},未加入：V-S={B,C,D}<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• 横切边（连接 S 与 V-S）= A-B(2), A-C(6),A-D(3)<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• 选最小边 A-B(2) → MST = {A-B}<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• 新加入顶点 B → S = {A,B}<br>
+&emsp;&emsp;&emsp;&emsp;Step 2：更新横切边<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• 横切边 = A-C(6), B-D(1),A-D(3)<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• 选最小边 B-D(1) → MST = {A-B, B-D}<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• 新加入顶点 D → S = {A,B,D}<br>
+&emsp;&emsp;&emsp;&emsp;Step 3：更新横切边<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• 横切边 = A-C(6), D-C(5)<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• 选最小边 D-C(5) → MST = {A-B, B-D, D-C}<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• MST完成（V−1=3 条边）<br>
+&emsp;&emsp;&emsp;&emsp;MST 边集合 = {A-B, B-D, D-C}<br>
+&emsp;&emsp;&emsp;&emsp;权重和 = 2 + 1 + 5 = 8<br>
+
+
+&emsp;&emsp;2.Kruskal 算法（“连森林”）：一开始每个顶点都是一棵独立的小树，然后不断选择最小边，把不同的树连接起来<br>
+&emsp;&emsp;&emsp;&emsp;思想<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• 按边权从小到大排序<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• 能加就加（不形成环）<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• 用 Union-Find 来判断两个顶点是否已经属于同一个连通分量，也就是是否成环<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;它有两个核心操作：Find(x)：查找x属于哪个集合；Union(x,y)：合并x和y所在的集合
+&emsp;&emsp;&emsp;&emsp;过程<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• 开始是V棵单点树<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• 每加一条边就合并两棵树<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• 最后只剩一棵<br>
+&emsp;&emsp;&emsp;&emsp;复杂度<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• 时间：ElogE<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• 空间：E<br>
+&emsp;&emsp;&emsp;&emsp;适合稀疏图<br>
+
+例子：
+
+```text
+图：
+     2
+ A ------ B
+ | \      |
+6|  3\    | 1
+ |      \ |
+ C ------ D
+     5
+
+开始：4 棵独立的小树
+A           B           C           D
+四个独立连通分量
+```
+
+<br>
+&emsp;&emsp;&emsp;&emsp;将所有边按权重从小到大排序：B-D(1), A-B(2), D-C(5), A-C(6)<br>
+&emsp;&emsp;&emsp;&emsp;Step 1：边 B-D(1)<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• B 和 D 不在同一个连通分量 → 加入 MST<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• MST = {B-D}<br>
+&emsp;&emsp;&emsp;&emsp;Step 2：边 A-B(2)<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• A 和 B 不在同一个分量 → 加入 MST<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• MST = {B-D, A-B}<br>
+&emsp;&emsp;&emsp;&emsp;Step 3：边 D-C(5)<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• D 和 C 不在同一个分量 → 加入 MST<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• MST = {B-D, A-B, D-C}<br>
+&emsp;&emsp;&emsp;&emsp;Step 4：边 A-C(6)<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• A 和 C 已经在同一个连通分量 → 会形成环 → 忽略<br>
+&emsp;&emsp;&emsp;&emsp;MST 边集合 = {B-D, A-B, D-C}<br>
+&emsp;&emsp;&emsp;&emsp;权重和 = 8<br>
+
+- 5.Prim vs Kruskal <br>
+
+|对比            |            Prim             |             Kruskal        |
+|---------------|------------------------------|----------------------------|
+|思想            |           扩展一棵树          |             合并多棵树       |
+|起点            |           一个顶点            |             所有边          |
+|核心结构         |           优先队列            |            排序 + 并查集    |
+|更适合          |            稠密图             |             稀疏图          |
+
+- 6.API 和数据结构<br>
+Edge：<br>
+&emsp;&emsp;• 保存：两个顶点 + 权重<br>
+&emsp;&emsp;• 实现 Comparable ⇒ 按权重比较<br>
+
+```text
+public class Edge implements Comparable<Edge> {
+
+    private final int v;
+    private final int w;
+    private final double weight;
+
+    public Edge(int v, int w, double weight) {
+        this.v = v;
+        this.w = w;
+        this.weight = weight;
+    }
+
+    public double weight() {
+        return weight;
+    }
+
+    public int either() {
+        return v;
+    }
+
+    public int other(int vertex) {
+        if (vertex == v) return w;
+        if (vertex == w) return v;
+        throw new IllegalArgumentException();
+    }
+
+    @Override
+    public int compareTo(Edge that) {
+        return Double.compare(this.weight, that.weight);
+    }
+}
+```
+
+<br>
+EdgeWeightedGraph：<br>
+&emsp;&emsp;• 邻接表存 Edge<br>
+&emsp;&emsp;&emsp;&emsp;邻接表的意思是：每个顶点都维护一个列表，记录与它直接相连的边。
+例如：
+|顶点	            |           邻接表（连接的边）                      |
+|------------------|-------------------------------------------------|
+|A	               |            AB(2), AC(6), AD(3)                 |
+|B	               |            AB(2), BD(1)                        |
+|C	               |            AC(6), CD(5)                        |
+|D	               |            AD(3), BD(1), CD(5)                 |
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;注意：这里存储的是Edge对象，而不仅仅是相邻顶点,因为 MST 算法不仅需要知道顶点之间是否连接，还需要知道边的权重。
+&emsp;&emsp;• 一条边对象，但在两个顶点表中各有引用<br>
+MST API:<br>
+
+```text
+Iterable<Edge> edges(); // MST 的所有边
+double weight();        // 总权重,这里使用 double，是因为边权不一定是整数
+```
+
+<br>
+&emsp;&emsp;这里的 API 可以理解为：MST 类向外提供的两个方法，让其他代码能够获取最小生成树的信息
+
+- 把三个部分联系起来,这是整个 API 和数据结构的关系：
+EdgeWeightedGraph
+使用邻接表存储整个带权图
+        ↓
+Edge
+保存两个顶点和权重，支持按权重比较
+        ↓
+Prim / Kruskal
+使用图中的边，计算最小生成树
+        ↓
+MST API
+edges()：返回 MST 的边
+weight()：返回 MST 的总权重
