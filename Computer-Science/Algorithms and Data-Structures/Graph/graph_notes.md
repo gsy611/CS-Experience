@@ -573,7 +573,7 @@ MST可以用贪心算法解决：在 MST 中，我们每一步都尽可能选择
 &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;简单理解：<br>
 &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;Lazy Prim： 队列里可能有一些已经不需要的边。<br>
 &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;Eager Prim： 及时更新每个顶点的最优连接边，避免保存太多无用边。<br>
-&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;时间复杂度:<br>
+&emsp;&emsp;&emsp;&emsp;时间复杂度:<br>
 
 |实现	                    |        时间复杂度         |
 |--------------------------|--------------------------|
