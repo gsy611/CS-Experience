@@ -750,3 +750,84 @@ MST API
 edges()：返回 MST 的边
 weight()：返回 MST 的总权重
 ```
+
+# 最短路径
+
+- 1.最短路径问题基本定义<br>
+&emsp;&emsp;• 路径是有向的：必须考虑边的方向。<br>
+&emsp;&emsp;• 权重可以表示多种量：不仅是距离，还可能是时间、费用等。<br>
+&emsp;&emsp;• 可达性问题：若顶点不可达，则不存在路径。<br>
+&emsp;&emsp;• 负权重情况：增加复杂性（Dijkstra 算法不支持负权重）。<br>
+&emsp;&emsp;• 简单路径：最短路径一般不含环。<br>
+&emsp;&emsp;• 路径可能不唯一：找到一条最短路径即可。<br>
+&emsp;&emsp;• 平行边、自环：选择权重最小的平行边，自环一般忽略。<br>
+
+- 2.最短路径树 (Shortest Path Tree, SPT)<br>
+&emsp;&emsp;• 单点最短路径问题：给定起点s，计算到所有可达顶点的最短路径。<br>
+&emsp;&emsp;• SPT是由 s 到所有可达顶点的最短路径组成的有向树。<br>
+&emsp;&emsp;• 表示方法：使用 edgeTo[] 数组存储父链接，每个 edgeTo[v] 为到达 v 的最后一条边。<br>
+&emsp;&emsp;• distTo[] 数组存储从起点 s 到每个顶点 v 的最短距离。<br>
+
+- 3.加权有向图的数据结构<br>
+&emsp;&emsp;• 边 (DirectedEdge) 类：<br>
+
+```text
+class DirectedEdge {
+int from(), to();
+double weight();
+}
+```
+
+<br>
+&emsp;&emsp;• 图 (EdgeWeightedDigraph) 类：<br>
+&emsp;&emsp;&emsp;&emsp;◦ 邻接表存储每个顶点的出边列表。<br>
+&emsp;&emsp;&emsp;&emsp;◦ 方法：addEdge(), adj(v), edges(), V(), E()<br>
+&emsp;&emsp;• 每条边只在起点顶点的邻接表中出现一次，支持自环和平行边。<br>
+
+- 4.松弛操作 (Relaxation)：检查有没有更短的路线，并在发现更短路线时更新记录<br>
+&emsp;&emsp;• 边的松弛：检查一条边是否可以改善到达终点的最短路径：<br>
+
+```text
+if(distTo[w] > distTo[v] + e.weight()) {//判断：经过 v 到达 w，会不会比目前记录的距离更短
+distTo[w] = distTo[v] + e.weight();//如果更短，就更新从起点到 w 的距离
+edgeTo[w] = e;//记录最后经过的边
+}
+//为什么需要 edgeTo[]？
+//因为仅仅知道最短距离是多少还不够，我们还需要知道具体经过哪些边
+```
+
+<br>
+&emsp;&emsp;• 顶点的松弛：把当前顶点的所有出边都拿出来，逐条执行边的松弛操作<br>
+&emsp;&emsp;• 松弛是最短路径算法的核心操作，是局部操作保证全局最优的基础。<br>
+
+- 5.最短路径算法理论基础<br>
+&emsp;&emsp;• 最优性条件：distTo[w] 是最短路径的长度，当且仅当所有边 v->w 满足 distTo[w] <= distTo[v] + weight。<br>
+&emsp;&emsp;• 通用算法：<br>
+&emsp;&emsp;&emsp;&emsp;1. 初始化 distTo[s] = 0，其他为 ∞。<br>
+&emsp;&emsp;&emsp;&emsp;2. 反复放松所有边，直到没有有效边。<br>
+&emsp;&emsp;&emsp;&emsp;3. distTo[v] 即为最短路径长度，edgeTo[v] 为路径最后一条边。<br>
+
+- 6.Dijkstra 算法<br>
+&emsp;&emsp;• 适用条件：非负权重的加权有向图。<br>
+&emsp;&emsp;• 思路：<br>
+&emsp;&emsp;&emsp;&emsp;1. 用优先队列每次优先取出当前距离起点最近、还没有确定最短距离的顶点。<br>
+&emsp;&emsp;&emsp;&emsp;2. 松弛该顶点的所有出边。<br>
+&emsp;&emsp;&emsp;&emsp;3. 将该顶点加入最短路径树。<br>
+&emsp;&emsp;• 数据结构：<br>
+&emsp;&emsp;&emsp;&emsp;◦ distTo[]：起点到每个顶点的最短距离<br>
+&emsp;&emsp;&emsp;&emsp;◦ edgeTo[]：到达顶点的最后一条边<br>
+&emsp;&emsp;&emsp;&emsp;◦ IndexMinPQ：优先队列管理待放松的顶点<br>
+&emsp;&emsp;• 时间复杂度：O(E log V)，空间复杂度：O(V + E)。<br>
+
+- 7.API设计<br>
+&emsp;&emsp;• 构造函数：计算最短路径树<br>
+&emsp;&emsp;• 查询方法：<br>
+&emsp;&emsp;&emsp;&emsp;◦ distTo(v)：返回起点到 v 的最短距离<br>
+&emsp;&emsp;&emsp;&emsp;◦ hasPathTo(v)：是否存在路径<br>
+&emsp;&emsp;&emsp;&emsp;◦ pathTo(v)：返回从起点到 v 的最短路径边序列<br>
+
+- 总结核心逻辑<br>
+&emsp;&emsp;1. 最短路径算法依赖松弛操作。<br>
+&emsp;&emsp;2. 使用 edgeTo[] + distTo[] 表示最短路径树。<br>
+&emsp;&emsp;3. Dijkstra算法利用优先队列，每次选取最短距离顶点放松。<br>
+&emsp;&emsp;4. 可以查询任意起点到可达顶点的最短路径和距离。<br>
