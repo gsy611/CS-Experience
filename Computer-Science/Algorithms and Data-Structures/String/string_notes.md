@@ -30,7 +30,7 @@
 &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;1. 先按个位排序<br>
 &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;2. 再按十位排序<br>
 &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;3. 再按百位排序<br>
-&emsp;&emsp;&emsp;&emsp;• 逐步得到有序数组<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;4. 逐步得到有序数组<br>
 
 - 3.高位优先字符串排序（MSD, Most Significant Digit）<br>
 &emsp;&emsp;• 原理：<br>
@@ -47,7 +47,7 @@
 &emsp;&emsp;&emsp;&emsp;◦ 对随机字符串，通常只需检查前几个字符即可完成排序。<br>
 &emsp;&emsp;&emsp;&emsp;◦ 对较大字母表（如 Unicode）可能消耗较多空间和时间。<br>
 &emsp;&emsp;&emsp;&emsp;◦ 使用辅助数组aux[]和频率数组count[]<br>
-&emsp;&emsp;典型使用场景<br>
+&emsp;&emsp;• 典型使用场景<br>
 &emsp;&emsp;&emsp;&emsp;1. 不同长度整数排序<br>
 &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;◦ 百位数、十位数、个位数长度不同<br>
 &emsp;&emsp;&emsp;&emsp;2. 字符串排序<br>
@@ -57,7 +57,7 @@
 &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;◦ 每个高位分组内部再排序低位<br>
 &emsp;&emsp;&emsp;&emsp;4. 大数据集合分组处理<br>
 &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;◦ MSD 可快速排除大部分无关元素，提高效率<br>
-&emsp;&emsp;示例<br>
+&emsp;&emsp;• 示例<br>
 &emsp;&emsp;&emsp;&emsp;• 排序数组 [170, 45, 75, 90, 802, 24, 2, 66]<br>
 &emsp;&emsp;&emsp;&emsp;• MSD 基数排序：<br>
 &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;1. 先按百位分组（最高位）<br>
