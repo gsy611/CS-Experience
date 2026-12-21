@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN“>
+    <head>
+        <meta charset="UTF-8“>
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <meta name="description" content="页面描述">
+        <title>HTML Example</title>
+        <link rel="stylesheet"href="style.css">
+    </head>
+    <body>
+        <!-- 1.网站页眉-->
+        <header>
+            <h1>My Website</h1>
+            <p>Welcome to HTML Learning</p>
+        </header>
+        <!-- 2.导航栏-->
+        <nav>
+            <a href="#learning">Learning</a>
+            <a href="#about">About</a>
+        </nav>
+        <!-- 3.页面主要内容-->
+        <main>
+            <!-- 4.一个主题区域-->
+            <section id="learning">
+                <!-- 5.一篇独立内容-->
+                <article>
+                    <header>
+                        <h2>HTML Learning</h2>
+                        <p>Learn HTML,CSS and JavaScript</p>
+                    </header>
+                    <p>
+                        Welcome to
+                        <strong>HTML Learning</strong>
+                    </p>
+                    <!-- 6.图片及说明-->
+                    <figure>
+                        <img src="cat.jpg" alt="A cat">
+                        <figcaption>A cute cat</figcaption>
+                    </figure>
+                    <!-- 7.学习内容列表-->
+                    <h3>Learning Topics</h3>
+                    <ul>
+                        <li>HTML</li>
+                        <li>CSS</li>
+                        <li>JavaScript</li>
+                    </ul>
+                    <!-- 创建表格-->
+                    <table border="1">
+                        <caption>Student Information</caption>
+                        <thread>
+                            <tr>
+                                <th>Name</th>
+                                <th>Age</th>
+                                <th>Course</th>
+                            </tr>
+                        </thread>
+                        <tbody>
+                            <tr>
+                                <td>Alice</td>
+                                <td>20</td>
+                                <td>Computer Science</td>
+                            </tr>
+                            <tr>
+                                <td>Bob</td>
+                                <td>21</td>
+                                <td>Mathematics</td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="3">Total:2 students</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                    <form action="/register" method="post">
+                        <label for="email">邮箱</label>
+                        <input id="email" name="email" type="email" required>
+                        <input name="pwd" type="password"
+                               minlength="8"
+                               autocomplete="new-password" required>
+                        <select name="major">
+                            <option value="cs">CS</option>
+                        </select>
+                        <textarea name="bio" rows="4"></textarea>
+                        <button type="submit">提交</button>
+                    </form>
+                    <!-- 8.外部链接-->
+                        <p>
+                            <a href="https://example.com">
+                                Visit website
+                            </a>
+                        </p>
+                        <!-- 9.原声折叠面板-->
+                        <details>
+                            <summary>More Information</summary>
+                            <p>HTML is used to structure web pages.</p>
+                        </details>
+                        <!-- 10.文章页脚-->
+                        <footer>
+                            <p>Article written for HTML Learning.</p>
+                        </footer>
+                </article>
+            </section>
+            <!-- 11. 附属内容 -->
+            <aside id="about">
+                <h2>About</h2>
+                <p>This website is for learning HTML.</p>
+            </aside>
+             <!-- 12. 打开对话框的按钮 -->
+            <button type="button" id="openDialogButton">
+                Click me
+            </button>
+        </main>
+         <!-- 13. 对话框 -->
+        <dialog id="myDialog">
+            <h2>Hello!</h2>
+            <p>Welcome to my website.</p>
+            <form method="dialog"><!-- 当用户提交这个表单时，浏览器会关闭它所属的 dialog-->
+                <button type="submit">Close</button>
+            </form>
+        </dialog>
+          <!-- 14. 网站页脚 -->
+        <footer>
+            <p>Copyright c 2026 My Website</p>
+        </footer>
+        <script type="module" src="main.js"></script>
+    </body>
+    </html>
