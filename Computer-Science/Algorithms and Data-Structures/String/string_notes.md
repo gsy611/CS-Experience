@@ -110,7 +110,7 @@
 &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• 分成三组：<br>
 &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;1. < 's' → ["by", "the"]<br>
 &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;2. = 's' → ["she", "sells", "sea", "shells", "seashore"]<br>
-&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;3. > 's' → []（无）
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;3. > 's' → []（无）<br>
 &emsp;&emsp;&emsp;&emsp;递归处理<br>
 &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;1️.<'s'组["by", "the"]<br>
 &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;• d=0，pivot char 'b'<br>
