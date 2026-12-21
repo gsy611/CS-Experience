@@ -77,7 +77,7 @@
 - 5.三向字符串快速排序<br>
 &emsp;&emsp;1.背景与动机<br>
 &emsp;&emsp;&emsp;&emsp;• 问题：MSD 高位优先字符串排序在大量字符串有相同前缀时效率低，因为每轮切分只按首字符分组，递归开销大。<br>
-&emsp;&emsp;&emsp;&emsp;• 目标：加快这种“重复前缀多”的字符串排序，减少不必要的比较和递归。
+&emsp;&emsp;&emsp;&emsp;• 目标：加快这种“重复前缀多”的字符串排序，减少不必要的比较和递归。<br>
 &emsp;&emsp;2. 核心思想：三向切分<br>
 &emsp;&emsp;三向字符串快速排序借鉴**三向快速排序（Dutch National Flag）**的思想，对字符串的当前比较字符 d 做 三分切分：<br>
 &emsp;&emsp;&emsp;&emsp;1. 小于 v 的字符组 → 递归排序<br>
