@@ -5,11 +5,11 @@ public class LSD {
         int R = 256;            // 字母表大小（扩展ASCII）
         String[] aux = new String[N]; // 辅助数组
         // 从右到左依次处理每一列字符
-        for (int d = W - 1; d >= 0; d--) {
-            int[] count = new int[R + 1]; // 频率统计数组，长度 R+1
+        for (int d = W - 1; d >= 0; d--) {//d 表示当前正在处理字符串的第几个字符
+            int[] count = new int[R + 1]; // 频率统计数组，长度 R+1，我们需要多一个位置，方便把频率转换成起始索引
             // 1. 统计每个字符出现的频率
             for (int i = 0; i < N; i++) {
-                count[a[i].charAt(d) + 1]++;
+                count[a[i].charAt(d) + 1]++;//获取第 i 个字符串的第 d 个字符
             }
             // 2. 将频率转换为起始索引
             for (int r = 0; r < R; r++) {

@@ -7,12 +7,139 @@
 &emsp;&emsp;• 核心思想：<br>
 &emsp;&emsp;&emsp;&emsp;1. 频率统计：统计每个键出现的次数，存入count[]数组。<br>
 &emsp;&emsp;&emsp;&emsp;2. 频率转换为索引：将每个键的频率累加，得到该键在排序结果中的起始索引。<br>
-&emsp;&emsp;&emsp;&emsp;3. 数据分类：根据索引将元素移动到辅助数组aux[]中。<br>
-&emsp;&emsp;&emsp;&emsp;4. 回写：将排序结果复制回原数组。<br>
+&emsp;&emsp;&emsp;&emsp;3. 数据分类：遍历原数组，根据索引将元素移动到辅助数组aux[]中。<br>
+&emsp;&emsp;&emsp;&emsp;4. 回写：将辅助数组复制回原数组。<br>
 &emsp;&emsp;• 特点：<br>
-&emsp;&emsp;&emsp;&emsp;◦ 稳定排序：相同键的元素相对顺序不变。<br>
+&emsp;&emsp;&emsp;&emsp;◦ 稳定排序：如果两个元素的键相同，那么排序之后它们的相对顺序保持不变。<br>
 &emsp;&emsp;&emsp;&emsp;◦ 线性时间：访问数组次数约为 N + R，突破了比较排序的 NlogN 下限。<br>
 &emsp;&emsp;• 适用场景：键值范围小且已知，数组或列表大小较大时非常高效。<br>
+&emsp;&emsp;• 举例：<br>
+&emsp;&emsp;&emsp;&emsp;1.假设有一组学生，每个学生有一个年级编号：<br>
+
+```text
+学生	年级编号
+Alice	2
+Bob	    1
+Charlie	3
+David	2
+Eve	    1
+```
+
+<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;现在希望按照年级编号从小到大排序。<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;普通排序可能需要不断比较两个学生的编号。<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;但这里有一个特点：键（Key）的范围很小，而且提前知道。<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;例如年级编号只有 1、2、3。<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;那么我们可以直接统计每个编号出现多少次，不需要比较元素。<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;这就是 Key-Indexed Counting 的核心思想。<br>
+
+&emsp;&emsp;&emsp;&emsp;2. 四个步骤<br>
+
+```text
+假设原始数组：
+[Alice(2), Bob(1), Charlie(3), David(2), Eve(1)]
+```
+
+<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;这里：<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;- N = 5：元素数量。<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;- R = 3：键的范围（编号 1、2、3）。<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;第一步：频率统计（Frequency Count）<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;统计每个键出现的次数。<br>
+
+```text
+键	出现次数
+1	2
+2	2
+3	1
+```
+
+<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;得到：count = [2, 2, 1]<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;注意：实际算法通常会使用 R+1 长度的数组，以便进行下一步的索引转换。<br>
+
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;第二步：频率转换为索引（Cumulative Count）<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;我们需要知道：每个键应该从排序数组的哪个位置开始存放<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;原始数组有 5 个位置：<br>
+
+```text
+索引：  0   1   2   3   4
+```
+
+<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;根据频率：<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;- 键 1 有两个元素，占据索引 0、1。<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;- 键 2 有两个元素，占据索引 2、3。<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;- 键 3 有一个元素，占据索引 4。<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;因此：<br>
+
+```text
+键	起始索引
+1	0
+2	2
+3	4
+```
+
+<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;得到：count = [0, 2, 4]<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;这里的 count 已经不再表示出现次数，而是表示每种键对应的起始位置。<br>
+
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;第三步：数据分类（Distribution）<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;遍历原数组，把每个元素放入辅助数组 aux[] 对应的位置。<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;例如：<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;Alice(2)-Alice 的键是 2。<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;查找：count[2]-对应的起始位置是 2。<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;所以：aux[2] = Alice(2);<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;然后更新该键的下一个可用位置：count[2]++;<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;接下来继续处理其他学生。<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;最终得到：aux = [Bob(1), Eve(1), Alice(2), David(2), Charlie(3)]<br>
+
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;第四步：回写（Copy Back）<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;将辅助数组复制回原数组：<br>
+
+```text
+for (int i = 0; i < N; i++) {
+    a[i] = aux[i];
+}
+```
+
+<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;最终排序完成。<br>
+
+&emsp;&emsp;&emsp;&emsp;3.为什么它是稳定排序？<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;稳定排序（Stable Sort）指的是：如果两个元素的键相同，那么排序之后它们的相对顺序保持不变。<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;例如：<br>
+
+```text
+原始：
+Alice(2), Bob(1), Charlie(2)
+```
+
+<br>
+
+```text
+排序后：
+Bob(1), Alice(2), Charlie(2)
+```
+
+<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;Alice 原本在 Charlie 前面，排序后仍然在前面。这是因为算法按照原数组从左到右遍历，并依次将相同键的元素放入对应位置。<br>
+
+&emsp;&emsp;&emsp;&emsp;4.时间复杂度<br>
+
+```text
+操作	时间复杂度
+频率统计	O(N + R)
+索引转换	O(R)
+数据分类	O(N)
+回写	   O(N)
+```
+
+<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;总体：[O(N+R)]<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;其中：<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;- N：元素数量。<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;- R：键值范围。，当 R 相对较小时，效率非常高。<br>
 
 - 2.低位优先字符串排序（LSD, Least Significant Digit）<br>
 &emsp;&emsp;• 原理：从字符串的最右边字符开始，逐位向左排序，每次使用键索引计数法。<br>
