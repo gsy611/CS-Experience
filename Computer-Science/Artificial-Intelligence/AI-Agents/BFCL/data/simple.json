@@ -1,0 +1,24 @@
+[
+  {
+    "id": "simple_001",
+    "category": "simple",
+    "question": "What is the weather in London?",
+    "functions": [
+      {
+        "name": "get_weather",
+        "description": "Get weather information",
+        "parameters": {
+          "city": "string"
+        }
+      }
+    ],
+    "ground_truth": [
+      {
+        "name": "get_weather",
+        "arguments": {
+          "city": "London"
+        }
+      }
+    ]
+  }
+]
