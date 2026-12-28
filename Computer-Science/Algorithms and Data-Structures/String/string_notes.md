@@ -583,6 +583,62 @@ Trie 和 TST 是“为字符串量身定做的符号表”，它们用“字符�
 - 三、四大经典子字符串查找算法（核心思想对比）<br>
 1.暴力算法（Brute Force）<br>
 思想：在文本中每一个可能的位置，把模式从头到尾对一遍。<br>
+例如：<br>
+
+```text
+Text    = "ABABC"
+Pattern = "ABC"
+
+```
+
+<br>
+
+我们逐步来看。:
+
+```text
+第一次比较
+把 Pattern 放在 Text 的开头：
+Text:       A B A B C
+Pattern:    A B C
+比较过程：
+比较	结果
+A == A	匹配
+B == B	匹配
+A == C	失败
+为什么失败？
+因为第三个字符不相同。
+于是把 Pattern 向右移动一位。
+
+```
+<br>
+
+```text
+第二次比较
+Text:       A B A B C
+Pattern:      A B C
+比较：
+比较	      结果
+B == A	  失败
+继续向右移动一位。
+```
+
+<br>
+
+```text
+第三次比较
+Text:       A B A B C
+Pattern:        A B C
+比较：
+比较	    结果
+A == A	匹配
+B == B	匹配
+C == C	匹配
+找到模式串
+第一次出现的位置是 2。
+```
+
+<br>
+
 优点：<br>
 &emsp;&emsp;• 思想最简单<br>
 &emsp;&emsp;• 实现容易<br>
@@ -597,18 +653,67 @@ Trie 和 TST 是“为字符串量身定做的符号表”，它们用“字符�
 &emsp;&emsp;• 当文本和模式匹配到某个位置失败时<br>
 &emsp;&emsp;• 不必回到文本的开头或已匹配的部分<br>
 &emsp;&emsp;• 可以利用模式自身的前缀信息直接跳到合适的位置继续匹配<br>
+来看一个例子<br>
+
+```text
+假设：
+Text:     A B A B A B C
+Pattern:  A B A B C
+```
+
+<br>
+
+&emsp;&emsp;我们从左到右比较：<br>
+
+```text
+比较位置	Text	Pattern	结果
+   0	   A	    A	     匹配
+   1	   B	    B	     匹配
+   2	   A	    A	     匹配
+   3	   B	    B	     匹配
+   4	   A	    C	     失败
+```
+
+<br>
+
+&emsp;&emsp;此时我们已经知道已经匹配的部分：A B A B<br>
+&emsp;&emsp;现在注意一个重要现象：<br>
+
+```text
+A B A B
+↑   ↑
+```
+
+<br>
+
+&emsp;&emsp;ABAB 的前缀和后缀存在相同部分：<br>
+&emsp;&emsp;&emsp;&emsp;前缀：AB<br>
+&emsp;&emsp;&emsp;&emsp;后缀：AB<br>
+&emsp;&emsp;这意味着什么？<br>
+&emsp;&emsp;&emsp;&emsp;我们已经知道文本中有一个 ABAB，而模式串开头也是 ABAB。当最后一个字符匹配失败时，我们不需要从头重新比较,因为已经知道后面的 AB 与模式串开头的 AB 相同,所以可以直接把模式串移动到合适的位置：<br>
+
+```text
+Text:     A B A B A B C
+Pattern:      A B A B C
+```
+
+<br>
+
+&emsp;&emsp;这样就跳过了不必要的重复比较。<br>
+这就是 KMP 的核心思想。<br>
 为什么能做到？因为在匹配失败之前：<br>
 &emsp;&emsp;• 我们已经知道文本中有一部分和模式前缀相同<br>
 &emsp;&emsp;• 可以利用模式自身的结构，决定下一步从哪里继续匹配<br>
 关键技术：DFA（确定有限状态自动机）<br>
 &emsp;&emsp;• 用一个 dfa[字符][状态] 表<br>
 &emsp;&emsp;• 记录：“在状态 j 遇到字符 c，下一个状态是多少”<br>
-本质是：提前把所有“失败后该怎么跳”的信息算好<br>
-特点总结：<br>
-&emsp;&emsp;最坏情况保证线性时间 O(N + M)<br>
-&emsp;&emsp;不需要回退文本（适合流式输入）<br>
-&emsp;&emsp;预处理复杂、理解难<br>
-&emsp;&emsp;实际速度不一定比暴力快<br>
+&emsp;&emsp;• 他就是一张提前准备好的状态转移表。当我们读到一个字符时，直接查表，就知道下一步应该进入哪个状态，而不需要临时思考应该怎么移动模式串
+&emsp;&emsp;• 本质是：提前把所有“失败后该怎么跳”的信息算好<br>
+&emsp;&emsp;• 特点总结：<br>
+&emsp;&emsp;&emsp;&emsp;最坏情况保证线性时间 O(N + M)<br>
+&emsp;&emsp;&emsp;&emsp;不需要回退文本（适合流式输入）<br>
+&emsp;&emsp;&emsp;&emsp;预处理复杂、理解难<br>
+&emsp;&emsp;&emsp;&emsp;实际速度不一定比暴力快<br>
 结论：理论王者，工程中较少用，但非常重要<br>
 
 3️.Boyer–Moore 算法（BM）<br>
@@ -777,6 +882,66 @@ NFA 的两种转移<br>
 最后：<br>
 &emsp;&emsp;• 如果集合里包含接受状态<br>
 &emsp;&emsp;• → 匹配成功<br>
+例如：
+&emsp;&emsp;当前状态集合：
+
+```text
+{q0}
+
+```
+
+<br>
+&emsp;&emsp;读取字符 a：<br>
+
+```text
+q0 可以去 q1
+q0 可以去 q2
+
+```
+
+<br>
+
+&emsp;&emsp;那么新的状态集合就是：<br>
+
+```text
+{q1, q2}
+
+```
+
+<br>
+
+&emsp;&emsp;我们没有真的选择 q1 或 q2，而是把两个可能性都保留下来。<br>
+&emsp;&emsp;用集合表示所有可能状态<br>
+
+```text
+假设：
+输入字符串：ab
+NFA 有如下转移：
+q0 --a--> q1
+q0 --a--> q2
+q1 --b--> q3
+q2 --b--> q4
+其中 q4 是接受状态。
+
+```
+
+<br>
+
+&emsp;&emsp;我们逐步执行：<br>
+
+```text
+初始状态:{q0},还没有读取字符
+           ↓读取 a
+      {q1, q2},两种可能都保留下来
+           ↓读取 b
+      {q3, q4},q3 和 q4 都是可能的状态
+匹配成功:因为 q4 是接受状态，当前集合中包含接受状态。
+
+```
+
+<br>
+
+这就是所谓的并行地考虑所有可能状态（Simulating NFA in Parallel）,这里的并行不一定意味着计算机真的同时运行多个线程，而是用一个集合表示所有可能的执行路径。<br>
 
 - 十、复杂度结论（很重要）<br>
 匹配一个长度为 N 的文本，正则长度为 M<br>
@@ -953,6 +1118,48 @@ DNA 特点:<br>
 &emsp;&emsp;3️.每次合并“频率最小的两个树”<br>
 &emsp;&emsp;4️.直到只剩一棵树<br>
 结果：这棵树能保证整体比特数最少<br>
+例子：<br>
+&emsp;&emsp;第一步：统计频率<br>
+
+|A     |      B     |      C     |      D       |
+|------|------------|------------|--------------|
+|5     |      4     |      2     |      2       |
+
+<br>
+&emsp;&emsp;第二步：找出最小的两个节点<br>
+&emsp;&emsp;&emsp;&emsp;C+D=CD<br>
+&emsp;&emsp;&emsp;&emsp;2+2=4<br>
+
+&emsp;&emsp;第三步：继续合并最小的两个节点<br>
+&emsp;&emsp;&emsp;&emsp;CD+B=BCD<br>
+&emsp;&emsp;&emsp;&emsp;4+4=8<br>
+
+&emsp;&emsp;第四步：最后合并<br>
+&emsp;&emsp;&emsp;&emsp;A+BCD=Root<br>
+&emsp;&emsp;&emsp;&emsp;5+8=13<br>
+
+&emsp;&emsp;霍夫曼树构建完成<br>
+
+&emsp;&emsp;最终的霍夫曼树长什么样？<br>
+&emsp;&emsp;&emsp;&emsp;把刚才的合并过程画成一棵树：每个叶子节点代表一个字符，内部节点代表两个子树频率之和。<br>
+&emsp;&emsp;&emsp;&emsp;从根节点出发：<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;- 向左走，记为 0。<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;- 向右走，记为 1。<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;- 从根节点走到字符所在的叶子节点，得到该字符的编码。<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;因此：<br>
+
+|字符	  |    霍夫曼编码	  |   编码长度       |
+|------|----------------|----------------|
+|A	    |      0	      |      1         |
+|B	    |      11	      |      2         |
+|C	    |      100	      |      3         |
+|D	    |      101	      |      3         |
+
+<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;可以看到：<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;A 出现 5 次，只需要 1 bit。<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;B 出现 4 次，需要 2 bits。<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;C、D 出现次数较少，需要 3 bits<br>
 
 - 十二、霍夫曼压缩整体流程总结
 压缩时<br>
